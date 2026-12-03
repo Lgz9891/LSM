@@ -3,6 +3,7 @@ os.environ["PYTHONUTF8"] = "1"
 
 import requests
 import gzip
+import copy
 from io import BytesIO
 from lxml import etree
 import re
@@ -42,11 +43,11 @@ for r in REGIONS:
         xml = etree.fromstring(clean_str.encode("utf-8"))
 
         for ch in xml.xpath("./channel"):
-            ch = etree.deepcopy(ch) # 克隆节点，防止丢失
+            ch = copy.deepcopy(ch)
             channel_list.append(ch)
 
         for prog in xml.xpath("./programme"):
-            prog = etree.deepcopy(prog) # 克隆节点，防止丢失
+            prog = copy.deepcopy(prog)
             s = prog.get("start")
             e = prog.get("stop")
             if r in ["HK","TW","SG","MY"]:
@@ -79,11 +80,11 @@ try:
     xml = etree.fromstring(clean_str.encode("utf-8"))
 
     for ch in xml.xpath("./channel"):
-        ch = etree.deepcopy(ch) # 克隆节点
+        ch = copy.deepcopy(ch)
         channel_list.append(ch)
 
     for prog in xml.xpath("./programme"):
-        prog = etree.deepcopy(prog) # 克隆节点，重点修复 bs23 节目丢失
+        prog = copy.deepcopy(prog)
         s = prog.get("start")
         e = prog.get("stop")
         if s:
