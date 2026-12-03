@@ -1,0 +1,29 @@
+name: Auto Update EPG
+on:
+  schedule:
+    - cron: '0 0 * * *'   # UTC 0:00 → 北京时间 08:00
+    - cron: '16 0 * * *'  # UTC 16:00 → 北京时间 00:00
+  push:
+jobs:
+  run-epg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GH_TOKEN }}
+
+      - name: Install python deps
+        run: pip install requests lxml
+
+      - name: Run epg script
+        run: python epg.py
+
+      - name: Commit & Push
+        run: |
+          git config --global user.name "epg-bot"
+          git config --global user.email "bot@github.com"
+          git add epg.xml
+          git commit -m "auto update epg" || echo "no change, skip commit"
+          git push
