@@ -31,3 +31,18 @@ jobs:
         with:
           commit_message: auto update epg
           file_pattern: "epg.xml.gz"
+
+      - name: Upload to Gitee single file
+        run: |
+          FILE_PATH="epg.xml.gz"
+          BRANCH="master"
+          CONTENT=$(base64 -w 0 ${FILE_PATH})
+          API_URL="https://gitee.com/api/v5/repos/lgz-sincerely/ku9-epg/contents/${FILE_PATH}"
+          curl -X PUT "${API_URL}" \
+          -H "Content-Type: application/json" \
+          -d '{
+            "access_token": "94589954b27ad74afcee84852eb276ac",
+            "message": "auto sync epg",
+            "content": "'"${CONTENT}"'",
+            "branch": "'"${BRANCH}"'"
+          }'
