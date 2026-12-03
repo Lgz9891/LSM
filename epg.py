@@ -42,21 +42,21 @@ for r in REGIONS:
         xml = etree.fromstring(clean_str.encode("utf-8"))
 
         for ch in xml.xpath("./channel"):
+            ch = etree.deepcopy(ch) # 克隆节点，防止丢失
             channel_list.append(ch)
 
         for prog in xml.xpath("./programme"):
+            prog = etree.deepcopy(prog) # 克隆节点，防止丢失
             s = prog.get("start")
             e = prog.get("stop")
             if r in ["HK","TW","SG","MY"]:
-                # 港台、新马：当地UTC+8
                 m_s = re_time14.search(s) if s else None
-                m_e = re_time14.search(e) if s else None
+                m_e = re_time14.search(e) if e else None
                 if m_s:
                     prog.set("start", m_s.group() + " +0800")
                 if m_e:
                     prog.set("stop", m_e.group() + " +0800")
             else:
-                # JP：日本当地UTC+9，只替换时区标记，时间数字不变
                 m_s = re_time14.search(s) if s else None
                 m_e = re_time14.search(e) if e else None
                 if m_s:
@@ -79,9 +79,11 @@ try:
     xml = etree.fromstring(clean_str.encode("utf-8"))
 
     for ch in xml.xpath("./channel"):
+        ch = etree.deepcopy(ch) # 克隆节点
         channel_list.append(ch)
 
     for prog in xml.xpath("./programme"):
+        prog = etree.deepcopy(prog) # 克隆节点，重点修复 bs23 节目丢失
         s = prog.get("start")
         e = prog.get("stop")
         if s:
@@ -92,11 +94,11 @@ try:
             m_e = re_time14.search(e)
             if m_e:
                 prog.set("stop", m_e.group() + " +0900")
+        programme_list.append(prog)
     print("✅ 外部日本EPG合并完成（日本当地时间+0900）")
 except Exception as err:
     print(f"⚠️外部日本源拉取失败：{err}")
 
-# 组装xml（channel在前，programme在后，XMLTV标准）
 for ch in channel_list:
     tv_root.append(ch)
 for p in programme_list:
