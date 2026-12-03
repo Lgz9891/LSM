@@ -69,7 +69,7 @@ for r in REGIONS:
     except Exception as err:
         print(f"❌ epg.pw {r} 失败：{err}")
 
-# 处理 svenouu 外部日本EPG
+# 处理 svenouu 外部日本EPG【重点：原样保留，不修改start/stop】
 try:
     print(f"\n拉取外部源：{EXTERN_JP_GZ_URL}")
     resp = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
@@ -85,18 +85,9 @@ try:
 
     for prog in xml.xpath("./programme"):
         prog = copy.deepcopy(prog)
-        s = prog.get("start")
-        e = prog.get("stop")
-        if s:
-            m_s = re_time14.search(s)
-            if m_s:
-                prog.set("start", m_s.group() + " +0900")
-        if e:
-            m_e = re_time14.search(e)
-            if m_e:
-                prog.set("stop", m_e.group() + " +0900")
+        # 不做任何时间、时区修改，源自带内容原样保留
         programme_list.append(prog)
-    print("✅ 外部日本EPG合并完成（日本当地时间+0900）")
+    print("✅ 外部日本EPG合并完成【原样保留原始时区】")
 except Exception as err:
     print(f"⚠️外部日本源拉取失败：{err}")
 
@@ -116,7 +107,7 @@ with open(OUTPUT_XML, "wb") as f:
 with open(OUTPUT_GZ, "wb") as f:
     f.write(gzip.compress(xml_data))
 
-# 新增：生成压缩包之后删除裸xml，避免超大文件提交失败
+# 生成压缩包之后删除裸xml，避免超大文件提交失败
 if os.path.exists(OUTPUT_XML):
     os.remove(OUTPUT_XML)
 
