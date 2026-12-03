@@ -2,7 +2,7 @@ name: Auto Update EPG
 on:
   schedule:
     - cron: '0 0 * * *'
-    - cron: '16 * * *'
+    - cron: '0 16 * * *'
   push:
 jobs:
   run-epg:
