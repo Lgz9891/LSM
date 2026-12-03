@@ -1,3 +1,7 @@
+import os
+# 强制Python UTF8，解决Github Runner ASCII编码问题
+os.environ["PYTHONUTF8"] = "1"
+
 import requests
 import gzip
 from io import BytesIO
@@ -7,7 +11,8 @@ from datetime import timedelta, timezone
 from dateutil.parser import parse
 
 def clean_xml_illegal_chars(raw_text):
-    illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f]')
+    # 增加把\u2011这个坏横杠一起过滤掉
+    illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
     return illegal_re.sub('', raw_text)
 
 def to_cst_time(time_str):
@@ -25,21 +30,21 @@ OUTPUT_GZ = "epg.xml.gz"
 
 tv_root = etree.Element("tv", attrib={
     "generator-info-name": "ku9epg merge",
-    "source-info-name": "epg.pw + svenouu jp‑epg"
+    "source-info-name": "epg.pw + svenouu jp-epg"
 })
-headers = {"User‑Agent":"Mozilla/5.0"}
+headers = {"User-Agent":"Mozilla/5.0"}
 
 # ①拉取 epg.pw 的 HK TW JP
 for r in REGIONS:
     url = f"https://epg.pw/xmltv/epg_{r}.xml.gz"
     try:
-        print(f"拉取 epg.pw → {r}")
+        print(f"拉取 epg.pw -> {r}")
         rq = requests.get(url, headers=headers, timeout=60)
         rq.raise_for_status()
         raw_gz = gzip.decompress(rq.content)
-        raw_str = raw_gz.decode("utf‑8", errors="replace")
+        raw_str = raw_gz.decode("utf-8", errors="replace")
         clean_str = clean_xml_illegal_chars(raw_str)
-        clean_bytes = clean_str.encode("utf‑8")
+        clean_bytes = clean_str.encode("utf-8")
         xml = etree.fromstring(clean_bytes)
 
         for ch in xml.xpath("./channel"):
@@ -60,9 +65,9 @@ try:
     rq_ext = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
     rq_ext.raise_for_status()
     ext_decmp = gzip.decompress(rq_ext.content)
-    ext_str = ext_decmp.decode("utf‑8", errors="replace")
+    ext_str = ext_decmp.decode("utf-8", errors="replace")
     ext_clean = clean_xml_illegal_chars(ext_str)
-    ext_xml = etree.fromstring(ext_clean.encode("utf‑8"))
+    ext_xml = etree.fromstring(ext_clean.encode("utf-8"))
 
     # 合并channel
     for ch in ext_xml.xpath("./channel"):
@@ -82,7 +87,7 @@ except Exception as e:
 # 输出双文件 xml + gz
 tree = etree.ElementTree(tv_root)
 buf = BytesIO()
-tree.write(buf, encoding="utf‑8", xml_declaration=True)
+tree.write(buf, encoding="utf-8", xml_declaration=True)
 buf.seek(0)
 xml_data = buf.read()
 
@@ -92,4 +97,4 @@ with open(OUTPUT_XML, "wb") as f:
 with gzip.open(OUTPUT_GZ, "wb") as f:
     f.write(xml_data)
 
-print(f"\n🎉全部完成 → {OUTPUT_XML} / {OUTPUT_GZ}")
+print(f"\n🎉全部完成 -> {OUTPUT_XML} / {OUTPUT_GZ}")
