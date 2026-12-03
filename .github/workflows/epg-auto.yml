@@ -26,8 +26,8 @@ jobs:
       - name: Run EPG script
         run: python epg.py
 
-      - name: Commit & Push gz file
+      - name: Commit & Push xml file
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: auto update epg gz
-          file_pattern: epg.xml.gz
+          commit_message: auto update epg xml
+          file_pattern: epg.xml
