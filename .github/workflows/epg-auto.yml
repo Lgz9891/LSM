@@ -30,4 +30,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: auto update epg
-          file_pattern: "epg.xml epg.xml.gz"
+          file_pattern: "epg.xml.gz"
