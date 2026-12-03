@@ -13,14 +13,17 @@ def clean_xml_illegal_chars(raw_text):
     illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
     return illegal_re.sub('', raw_text)
 
-# epg.pw 统一解析函数：自动识别自带时区，转为 UTC+8
-def epgpw_to_cst(time_str):
+# 提取14位时间数字
+re_time14 = re.compile(r"\d{14}")
+
+# epg.pw JP：正常解析自带时区，转+8
+def epgpw_jp_to_cst(time_str):
     dt = parse(time_str)
     cst_tz = timezone(timedelta(hours=8))
     cst = dt.astimezone(cst_tz)
     return cst.strftime("%Y%m%d%H%M%S +0800")
 
-# svenouu 外部JP源：自带时区标记，转 UTC+8
+# svenouu 外部JP源
 def to_cst_time(time_str):
     dt = parse(time_str)
     cst_tz = timezone(timedelta(hours=8))
@@ -62,10 +65,20 @@ for r in REGIONS:
         for prog in xml.xpath("./programme"):
             s = prog.get("start")
             e = prog.get("stop")
-            if s:
-                prog.set("start", epgpw_to_cst(s))
-            if e:
-                prog.set("stop", epgpw_to_cst(e))
+            if r in ["HK","TW"]:
+                # 港台：只抓14位数字，抛弃假的+0000标记
+                m_s = re_time14.search(s) if s else None
+                m_e = re_time14.search(e) if e else None
+                if m_s:
+                    prog.set("start", m_s.group() + " +0800")
+                if m_e:
+                    prog.set("stop", m_e.group() + " +0800")
+            else:
+                # JP：正常解析时区
+                if s:
+                    prog.set("start", epgpw_jp_to_cst(s))
+                if e:
+                    prog.set("stop", epgpw_jp_to_cst(e))
             programme_list.append(prog)
         print(f"✅ epg.pw {r} 完成")
     except Exception as e:
