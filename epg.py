@@ -3,7 +3,7 @@ import gzip
 from io import BytesIO
 from lxml import etree
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from dateutil.parser import parse
 
 def clean_xml_illegal_chars(raw_text):
@@ -11,9 +11,10 @@ def clean_xml_illegal_chars(raw_text):
     return illegal_re.sub('', raw_text)
 
 def to_cst_time(time_str):
-    # 自动识别原时区，统一转换成北京时间 +0800
+    # 修复：astimezone 需要 timezone 对象，不是直接 timedelta
     dt = parse(time_str)
-    cst = dt.astimezone(timedelta(hours=8))
+    cst_tz = timezone(timedelta(hours=8))
+    cst = dt.astimezone(cst_tz)
     return cst.strftime("%Y%m%d%H%M%S +0800")
 
 # =========配置区域=========
