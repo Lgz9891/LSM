@@ -1,5 +1,4 @@
 import os
-# 强制Python UTF8，解决Github Runner ASCII编码问题
 os.environ["PYTHONUTF8"] = "1"
 
 import requests
@@ -11,11 +10,11 @@ from datetime import timedelta, timezone
 from dateutil.parser import parse
 
 def clean_xml_illegal_chars(raw_text):
-    # 增加把\u2011这个坏横杠一起过滤掉
     illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
     return illegal_re.sub('', raw_text)
 
 def to_cst_time(time_str):
+    # 只给日本源使用：UTC+9 → 转为 UTC+8
     dt = parse(time_str)
     cst_tz = timezone(timedelta(hours=8))
     cst = dt.astimezone(cst_tz)
@@ -52,14 +51,19 @@ for r in REGIONS:
         for prog in xml.xpath("./programme"):
             s = prog.get("start")
             e = prog.get("stop")
-            if s: prog.set("start", to_cst_time(s))
-            if e: prog.set("stop", to_cst_time(e))
-            tv_root.append(prog)
+            if r in ["HK","TW"]:
+                # 港台：原始时间已经是本地+8，直接加后缀，不解析转换！
+                if s: prog.set("start", s + " +0800")
+                if e: prog.set("stop", e + " +0800")
+            else:
+                # JP 才走时区转换
+                if s: prog.set("start", to_cst_time(s))
+                if e: prog.set("stop", to_cst_time(e))
         print(f"✅ epg.pw {r} 完成")
     except Exception as e:
         print(f"❌ epg.pw {r} 失败：{e}")
 
-# ②拉取外部 svenouu 日本完整EPG
+# ②拉取外部 svenouu 日本完整EPG（日本UTC+9，正常转换）
 try:
     print(f"\n拉取外部源：{EXTERN_JP_GZ_URL}")
     rq_ext = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
@@ -69,16 +73,13 @@ try:
     ext_clean = clean_xml_illegal_chars(ext_str)
     ext_xml = etree.fromstring(ext_clean.encode("utf-8"))
 
-    # 合并channel
     for ch in ext_xml.xpath("./channel"):
         tv_root.append(ch)
-    # 合并节目 + 时区统一转+0800
     for prog in ext_xml.xpath("./programme"):
         s = prog.get("start")
         e = prog.get("stop")
         if s: prog.set("start", to_cst_time(s))
         if e: prog.set("stop", to_cst_time(e))
-        tv_root.append(prog)
     print("✅ 外部日本EPG合并完成")
 except Exception as e:
     print(f"⚠️外部日本源拉取失败，继续运行，仅保留epg.pw数据：{e}")
