@@ -22,7 +22,8 @@ REGIONS = [
     "TW",
     "JP",
 ]
-OUTPUT = "epg.xml"
+OUTPUT_XML = "epg.xml"
+OUTPUT_GZ = "epg.xml.gz"
 # =========================
 
 tv_root = etree.Element("tv", attrib={
@@ -45,7 +46,6 @@ for r in REGIONS:
 
         for ch in xml.xpath("./channel"):
             tv_root.append(ch)
-
         for prog in xml.xpath("./programme"):
             s = prog.get("start")
             e = prog.get("stop")
@@ -60,7 +60,17 @@ for r in REGIONS:
         print(f"❌ 地区 {r} 失败：{e}")
 
 tree = etree.ElementTree(tv_root)
-with open(OUTPUT, "wb") as f:
-    tree.write(f, encoding="utf-8", xml_declaration=True)
+buf = BytesIO()
+tree.write(buf, encoding="utf-8", xml_declaration=True)
+buf.seek(0)
+xml_data = buf.read()
 
-print("✅ 全部完成，统一转为北京时间 +0800 -> " + OUTPUT)
+# 输出明文 xml
+with open(OUTPUT_XML, "wb") as f:
+    f.write(xml_data)
+
+# 输出 gz 压缩包
+with gzip.open(OUTPUT_GZ, "wb") as f:
+    f.write(xml_data)
+
+print(f"✅ 完成：{OUTPUT_XML} 、 {OUTPUT_GZ}")
