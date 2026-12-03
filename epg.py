@@ -116,4 +116,8 @@ with open(OUTPUT_XML, "wb") as f:
 with open(OUTPUT_GZ, "wb") as f:
     f.write(gzip.compress(xml_data))
 
-print(f"\n🎉全部完成 -> {OUTPUT_XML} / {OUTPUT_GZ}")
+# 新增：生成压缩包之后删除裸xml，避免超大文件提交失败
+if os.path.exists(OUTPUT_XML):
+    os.remove(OUTPUT_XML)
+
+print(f"\n🎉全部完成 -> 只保留 {OUTPUT_GZ}")
