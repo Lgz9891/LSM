@@ -1,10 +1,17 @@
 import requests
+import gzip
 from lxml import etree
 
-# =========在这里填你epg.pw的channel_id=========
-CHANNEL_IDS = ["10805"]
+# =========在这里勾选你想要的地区，删掉不需要的=========
+REGIONS = [
+    "HK",   # 中国香港
+    "TW",   # 中国台湾地区
+    "JP",   # 日本
+    # "KR", # 韩国，需要就取消注释
+    # "CN", # 内地
+]
 OUTPUT = "epg.xml"
-# ============================================
+# ====================================================
 
 tv_root = etree.Element("tv", attrib={
     "generator-info-name": "epg.pw",
@@ -12,22 +19,25 @@ tv_root = etree.Element("tv", attrib={
 })
 headers = {"User-Agent":"Mozilla/5.0"}
 
-for cid in CHANNEL_IDS:
-    url = f"https://epg.pw/api/epg.xml?channel_id={cid}"
+for r in REGIONS:
+    url = f"https://epg.pw/xmltv/epg_{r}.xml.gz"
     try:
-        r = requests.get(url, headers=headers, timeout=20)
-        r.raise_for_status()
-        xml = etree.fromstring(r.content)
-        # 合并channel节点
+        print(f"正在拉取地区：{r}")
+        rq = requests.get(url, headers=headers, timeout=60)
+        rq.raise_for_status()
+        # gzip解压
+        raw = gzip.decompress(rq.content)
+        xml = etree.fromstring(raw)
+        # 合并频道
         for ch in xml.xpath("./channel"):
             tv_root.append(ch)
-        # 合并节目programme节点
+        # 合并节目
         for prog in xml.xpath("./programme"):
             tv_root.append(prog)
+        print(f"✅ {r} 地区拉取完成")
     except Exception as e:
-        print(f"cid {cid} 拉取失败：{e}")
+        print(f"❌ 地区 {r} 失败：{e}")
 
-# 写出最终epg.xml
 tree = etree.ElementTree(tv_root)
 tree.write(OUTPUT, encoding="utf-8", xml_declaration=True)
-print("生成完成："+OUTPUT)
+print("✅ 全部合并完成 -> " + OUTPUT)
