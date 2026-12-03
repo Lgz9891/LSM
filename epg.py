@@ -6,28 +6,25 @@ import gzip
 from io import BytesIO
 from lxml import etree
 import re
-from datetime import timedelta, timezone, datetime
+from datetime import timedelta, timezone
 from dateutil.parser import parse
 
 def clean_xml_illegal_chars(raw_text):
     illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
     return illegal_re.sub('', raw_text)
 
-def has_timezone_suffix(s):
-    return re.search(r'[+-]\d{4}$', s.strip()) is not None
-
-# svenouu 源：自带时区标记，转 +0800
-def to_cst_time(time_str):
+# epg.pw 统一解析函数：自动识别自带时区，转为 UTC+8
+def epgpw_to_cst(time_str):
     dt = parse(time_str)
     cst_tz = timezone(timedelta(hours=8))
     cst = dt.astimezone(cst_tz)
     return cst.strftime("%Y%m%d%H%M%S +0800")
 
-# epg.pw JP 裸时间 YYYYMMDDHHMMSS，UTC+9
-def jp_naive_epgpw_to_cst(time_str):
-    jp_tz = timezone(timedelta(hours=9))
-    dt = datetime.strptime(time_str, "%Y%m%d%H%M%S").replace(tzinfo=jp_tz)
-    cst = dt.astimezone(timezone(timedelta(hours=8)))
+# svenouu 外部JP源：自带时区标记，转 UTC+8
+def to_cst_time(time_str):
+    dt = parse(time_str)
+    cst_tz = timezone(timedelta(hours=8))
+    cst = dt.astimezone(cst_tz)
     return cst.strftime("%Y%m%d%H%M%S +0800")
 
 # =========配置=========
@@ -46,7 +43,7 @@ headers = {"User-Agent":"Mozilla/5.0"}
 channel_list = []
 programme_list = []
 
-# ① epg.pw
+# ① epg.pw HK TW JP
 for r in REGIONS:
     url = f"https://epg.pw/xmltv/epg_{r}.xml.gz"
     try:
@@ -65,26 +62,16 @@ for r in REGIONS:
         for prog in xml.xpath("./programme"):
             s = prog.get("start")
             e = prog.get("stop")
-            if r in ["HK","TW"]:
-                if s:
-                    if not has_timezone_suffix(s):
-                        s = s + " +0800"
-                    prog.set("start", s)
-                if e:
-                    if not has_timezone_suffix(e):
-                        e = e + " +0800"
-                    prog.set("stop", e)
-            else:
-                if s:
-                    prog.set("start", jp_naive_epgpw_to_cst(s))
-                if e:
-                    prog.set("stop", jp_naive_epgpw_to_cst(e))
+            if s:
+                prog.set("start", epgpw_to_cst(s))
+            if e:
+                prog.set("stop", epgpw_to_cst(e))
             programme_list.append(prog)
         print(f"✅ epg.pw {r} 完成")
     except Exception as e:
         print(f"❌ epg.pw {r} 失败：{e}")
 
-# ② 外部日本源，全部收下
+# ② 外部 svenouu 日本EPG（ID不冲突，全部收下）
 try:
     print(f"\n拉取外部源：{EXTERN_JP_GZ_URL}")
     rq_ext = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
@@ -109,7 +96,7 @@ try:
 except Exception as e:
     print(f"⚠️外部日本源拉取失败，继续运行：{e}")
 
-# 标准顺序：全部 channel 在前，programme 在后
+# XMLTV标准顺序：全部channel在前，programme在后
 for ch in channel_list:
     tv_root.append(ch)
 for p in programme_list:
