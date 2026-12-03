@@ -31,7 +31,7 @@ programme_list = []
 
 # 处理 epg.pw 各个地区
 for r in REGIONS:
-    url = f"https://epg.pw/xmltv/{r}.xml.gz"
+    url = f"https://epg.pw/xmltv/epg_{r}.xml.gz"
     try:
         print(f"拉取 epg.pw -> {r}")
         resp = requests.get(url, headers=headers, timeout=60)
@@ -50,7 +50,7 @@ for r in REGIONS:
             if r in ["HK","TW","SG","MY"]:
                 # 港台、新马：当地UTC+8
                 m_s = re_time14.search(s) if s else None
-                m_e = re_time14.search(e) if e else None
+                m_e = re_time14.search(e) if s else None
                 if m_s:
                     prog.set("start", m_s.group() + " +0800")
                 if m_e:
