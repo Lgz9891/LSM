@@ -26,10 +26,8 @@ jobs:
       - name: Run EPG script
         run: python epg.py
 
-      - name: Push result
-        run: |
-          git config --global user.name "epg-bot"
-          git config --global user.email "bot@example.com"
-          git add epg.xml
-          git commit -m "auto update epg" || echo "no change"
-          git push
+      - name: Commit & Push gz file
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: auto update epg gz
+          file_pattern: epg.xml.gz
