@@ -37,12 +37,15 @@ jobs:
           FILE_PATH="epg.xml.gz"
           BRANCH="master"
           CONTENT=$(base64 -w 0 ${FILE_PATH})
+          cat > tmp_gitee.json <<EOF
+          {
+            "access_token": "94589954b27ad74afcee84852eb276ac",
+            "message": "auto sync epg",
+            "content": "${CONTENT}",
+            "branch": "${BRANCH}"
+          }
+          EOF
           API_URL="https://gitee.com/api/v5/repos/lgz-sincerely/ku9-epg/contents/${FILE_PATH}"
           curl -X PUT "${API_URL}" \
           -H "Content-Type: application/json" \
-          -d '{
-            "access_token": "94589954b27ad74afcee84852eb276ac",
-            "message": "auto sync epg",
-            "content": "'"${CONTENT}"'",
-            "branch": "'"${BRANCH}"'"
-          }'
+          -d @tmp_gitee.json
