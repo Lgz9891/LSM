@@ -11,7 +11,6 @@ def clean_xml_illegal_chars(raw_text):
     return illegal_re.sub('', raw_text)
 
 def to_cst_time(time_str):
-    # 修复：astimezone 需要 timezone 对象，不是直接 timedelta
     dt = parse(time_str)
     cst_tz = timezone(timedelta(hours=8))
     cst = dt.astimezone(cst_tz)
@@ -23,7 +22,7 @@ REGIONS = [
     "TW",
     "JP",
 ]
-OUTPUT = "epg.xml.gz"
+OUTPUT = "epg.xml"
 # =========================
 
 tv_root = etree.Element("tv", attrib={
@@ -61,11 +60,7 @@ for r in REGIONS:
         print(f"❌ 地区 {r} 失败：{e}")
 
 tree = etree.ElementTree(tv_root)
-buf = BytesIO()
-tree.write(buf, encoding="utf-8", xml_declaration=True)
-buf.seek(0)
-
-with gzip.open(OUTPUT, "wb") as f:
-    f.write(buf.read())
+with open(OUTPUT, "wb") as f:
+    tree.write(f, encoding="utf-8", xml_declaration=True)
 
 print("✅ 全部完成，统一转为北京时间 +0800 -> " + OUTPUT)
