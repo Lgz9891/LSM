@@ -6,32 +6,15 @@ import gzip
 from io import BytesIO
 from lxml import etree
 import re
-from datetime import timedelta, timezone
-from dateutil.parser import parse
 
 def clean_xml_illegal_chars(raw_text):
     illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
     return illegal_re.sub('', raw_text)
 
-# 提取14位时间数字
 re_time14 = re.compile(r"\d{14}")
 
-# epg.pw JP：正常解析自带时区，转+8
-def epgpw_jp_to_cst(time_str):
-    dt = parse(time_str)
-    cst_tz = timezone(timedelta(hours=8))
-    cst = dt.astimezone(cst_tz)
-    return cst.strftime("%Y%m%d%H%M%S +0800")
-
-# svenouu 外部JP源
-def to_cst_time(time_str):
-    dt = parse(time_str)
-    cst_tz = timezone(timedelta(hours=8))
-    cst = dt.astimezone(cst_tz)
-    return cst.strftime("%Y%m%d%H%M%S +0800")
-
 # =========配置=========
-REGIONS = ["HK","TW","JP"]
+REGIONS = ["HK","TW","SG","MY","JP"]
 EXTERN_JP_GZ_URL = "https://svenouu.github.io/jp-epg/epg-merged.xml.gz"
 OUTPUT_XML = "epg.xml"
 OUTPUT_GZ = "epg.xml.gz"
@@ -39,25 +22,24 @@ OUTPUT_GZ = "epg.xml.gz"
 
 tv_root = etree.Element("tv", attrib={
     "generator-info-name": "ku9epg merge",
-    "source-info-name": "epg.pw HK/TW/JP + svenouu jp-epg"
+    "source-info-name": "epg.pw HK/TW/SG/MY/JP + svenouu jp-epg"
 })
-headers = {"User-Agent":"Mozilla/5.0"}
+headers = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
 
 channel_list = []
 programme_list = []
 
-# ① epg.pw HK TW JP
+# 处理 epg.pw 各个地区
 for r in REGIONS:
-    url = f"https://epg.pw/xmltv/epg_{r}.xml.gz"
+    url = f"https://epg.pw/xmltv/{r}.xml.gz"
     try:
         print(f"拉取 epg.pw -> {r}")
-        rq = requests.get(url, headers=headers, timeout=60)
-        rq.raise_for_status()
-        raw_gz = gzip.decompress(rq.content)
+        resp = requests.get(url, headers=headers, timeout=60)
+        resp.raise_for_status()
+        raw_gz = gzip.decompress(resp.content)
         raw_str = raw_gz.decode("utf-8", errors="replace")
         clean_str = clean_xml_illegal_chars(raw_str)
-        clean_bytes = clean_str.encode("utf-8")
-        xml = etree.fromstring(clean_bytes)
+        xml = etree.fromstring(clean_str.encode("utf-8"))
 
         for ch in xml.xpath("./channel"):
             channel_list.append(ch)
@@ -65,8 +47,8 @@ for r in REGIONS:
         for prog in xml.xpath("./programme"):
             s = prog.get("start")
             e = prog.get("stop")
-            if r in ["HK","TW"]:
-                # 港台：只抓14位数字，抛弃假的+0000标记
+            if r in ["HK","TW","SG","MY"]:
+                # 港台、新马：当地UTC+8
                 m_s = re_time14.search(s) if s else None
                 m_e = re_time14.search(e) if e else None
                 if m_s:
@@ -74,42 +56,47 @@ for r in REGIONS:
                 if m_e:
                     prog.set("stop", m_e.group() + " +0800")
             else:
-                # JP：正常解析时区
-                if s:
-                    prog.set("start", epgpw_jp_to_cst(s))
-                if e:
-                    prog.set("stop", epgpw_jp_to_cst(e))
+                # JP：日本当地UTC+9，只替换时区标记，时间数字不变
+                m_s = re_time14.search(s) if s else None
+                m_e = re_time14.search(e) if e else None
+                if m_s:
+                    prog.set("start", m_s.group() + " +0900")
+                if m_e:
+                    prog.set("stop", m_e.group() + " +0900")
             programme_list.append(prog)
         print(f"✅ epg.pw {r} 完成")
-    except Exception as e:
-        print(f"❌ epg.pw {r} 失败：{e}")
+    except Exception as err:
+        print(f"❌ epg.pw {r} 失败：{err}")
 
-# ② 外部 svenouu 日本EPG（ID不冲突，全部收下）
+# 处理 svenouu 外部日本EPG
 try:
     print(f"\n拉取外部源：{EXTERN_JP_GZ_URL}")
-    rq_ext = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
-    rq_ext.raise_for_status()
-    ext_decmp = gzip.decompress(rq_ext.content)
-    ext_str = ext_decmp.decode("utf-8", errors="replace")
-    ext_clean = clean_xml_illegal_chars(ext_str)
-    ext_xml = etree.fromstring(ext_clean.encode("utf-8"))
+    resp = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
+    resp.raise_for_status()
+    raw_gz = gzip.decompress(resp.content)
+    raw_str = raw_gz.decode("utf-8", errors="replace")
+    clean_str = clean_xml_illegal_chars(raw_str)
+    xml = etree.fromstring(clean_str.encode("utf-8"))
 
-    for ch in ext_xml.xpath("./channel"):
+    for ch in xml.xpath("./channel"):
         channel_list.append(ch)
 
-    for prog in ext_xml.xpath("./programme"):
+    for prog in xml.xpath("./programme"):
         s = prog.get("start")
         e = prog.get("stop")
         if s:
-            prog.set("start", to_cst_time(s))
+            m_s = re_time14.search(s)
+            if m_s:
+                prog.set("start", m_s.group() + " +0900")
         if e:
-            prog.set("stop", to_cst_time(e))
-        programme_list.append(prog)
-    print("✅ 外部日本EPG合并完成")
-except Exception as e:
-    print(f"⚠️外部日本源拉取失败，继续运行：{e}")
+            m_e = re_time14.search(e)
+            if m_e:
+                prog.set("stop", m_e.group() + " +0900")
+    print("✅ 外部日本EPG合并完成（日本当地时间+0900）")
+except Exception as err:
+    print(f"⚠️外部日本源拉取失败：{err}")
 
-# XMLTV标准顺序：全部channel在前，programme在后
+# 组装xml（channel在前，programme在后，XMLTV标准）
 for ch in channel_list:
     tv_root.append(ch)
 for p in programme_list:
@@ -123,8 +110,7 @@ xml_data = buf.read()
 
 with open(OUTPUT_XML, "wb") as f:
     f.write(xml_data)
-
-with gzip.open(OUTPUT_GZ, "wb") as f:
-    f.write(xml_data)
+with open(OUTPUT_GZ, "wb") as f:
+    f.write(gzip.compress(xml_data))
 
 print(f"\n🎉全部完成 -> {OUTPUT_XML} / {OUTPUT_GZ}")
