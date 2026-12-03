@@ -6,18 +6,25 @@ import gzip
 from io import BytesIO
 from lxml import etree
 import re
-from datetime import timedelta, timezone
+from datetime import timedelta, timezone, datetime
 from dateutil.parser import parse
 
 def clean_xml_illegal_chars(raw_text):
     illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
     return illegal_re.sub('', raw_text)
 
+# svenouu源：自带时区标记 UTC+9 → +8
 def to_cst_time(time_str):
-    # 只给日本源使用：UTC+9 → 转为 UTC+8
     dt = parse(time_str)
     cst_tz = timezone(timedelta(hours=8))
     cst = dt.astimezone(cst_tz)
+    return cst.strftime("%Y%m%d%H%M%S +0800")
+
+# epg.pw JP：裸时间 YYYYMMDDHHMMSS，原生UTC+9
+def jp_naive_epgpw_to_cst(time_str):
+    jp_tz = timezone(timedelta(hours=9))
+    dt = datetime.strptime(time_str, "%Y%m%d%H%M%S").replace(tzinfo=jp_tz)
+    cst = dt.astimezone(timezone(timedelta(hours=8)))
     return cst.strftime("%Y%m%d%H%M%S +0800")
 
 # =========配置=========
@@ -29,11 +36,14 @@ OUTPUT_GZ = "epg.xml.gz"
 
 tv_root = etree.Element("tv", attrib={
     "generator-info-name": "ku9epg merge",
-    "source-info-name": "epg.pw + svenouu jp-epg"
+    "source-info-name": "epg.pw HK/TW/JP + svenouu jp-epg"
 })
 headers = {"User-Agent":"Mozilla/5.0"}
 
-# ①拉取 epg.pw 的 HK TW JP
+channel_list = []
+programme_list = []
+
+# ①拉取 epg.pw HK TW JP
 for r in REGIONS:
     url = f"https://epg.pw/xmltv/epg_{r}.xml.gz"
     try:
@@ -46,24 +56,25 @@ for r in REGIONS:
         clean_bytes = clean_str.encode("utf-8")
         xml = etree.fromstring(clean_bytes)
 
+        # 全部频道直接加入，不用判重
         for ch in xml.xpath("./channel"):
-            tv_root.append(ch)
+            channel_list.append(ch)
+
         for prog in xml.xpath("./programme"):
             s = prog.get("start")
             e = prog.get("stop")
             if r in ["HK","TW"]:
-                # 港台：原始时间已经是本地+8，直接加后缀，不解析转换！
                 if s: prog.set("start", s + " +0800")
                 if e: prog.set("stop", e + " +0800")
-            else:
-                # JP 才走时区转换
-                if s: prog.set("start", to_cst_time(s))
-                if e: prog.set("stop", to_cst_time(e))
+            else: # epg.pw JP
+                if s: prog.set("start", jp_naive_epgpw_to_cst(s))
+                if e: prog.set("stop", jp_naive_epgpw_to_cst(e))
+            programme_list.append(prog)
         print(f"✅ epg.pw {r} 完成")
     except Exception as e:
         print(f"❌ epg.pw {r} 失败：{e}")
 
-# ②拉取外部 svenouu 日本完整EPG（日本UTC+9，正常转换）
+# ②拉取外部 svenouu 日本EPG，全部频道+节目直接收下
 try:
     print(f"\n拉取外部源：{EXTERN_JP_GZ_URL}")
     rq_ext = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
@@ -74,16 +85,23 @@ try:
     ext_xml = etree.fromstring(ext_clean.encode("utf-8"))
 
     for ch in ext_xml.xpath("./channel"):
-        tv_root.append(ch)
+        channel_list.append(ch)
+
     for prog in ext_xml.xpath("./programme"):
         s = prog.get("start")
         e = prog.get("stop")
         if s: prog.set("start", to_cst_time(s))
         if e: prog.set("stop", to_cst_time(e))
+        programme_list.append(prog)
     print("✅ 外部日本EPG合并完成")
 except Exception as e:
-    print(f"⚠️外部日本源拉取失败，继续运行，仅保留epg.pw数据：{e}")
+    print(f"⚠️外部日本源拉取失败，继续运行：{e}")
 
+# 组装：先全部channel，再全部programme（XMLTV标准顺序）
+for ch in channel_list:
+    tv_root.append(ch)
+for p in programme_list:
+    tv_root.append(p)
 
 # 输出双文件 xml + gz
 tree = etree.ElementTree(tv_root)
