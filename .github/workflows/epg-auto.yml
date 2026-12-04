@@ -3,7 +3,7 @@ name: Auto Update EPG
 on:
   schedule:
     # 原有任务：北京时间早上 06:10 (UTC 22:10)
-    - cron: '*/10 * * * *'
+    - cron: '*10 *22 * * *'
     
     # 新增任务：北京时间下午 14:00
     # 使用 timezone 字段直接指定亚洲/上海时区      
