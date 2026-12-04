@@ -7,7 +7,7 @@ on:
     
     # 新增任务：北京时间下午 14:00
     # 使用 timezone 字段直接指定亚洲/上海时区
-    - cron: '0 14 * * *'
+    - cron: '18 16 * * *'
       timezone: 'Asia/Shanghai'
       
   workflow_dispatch: # 保留手动触发
