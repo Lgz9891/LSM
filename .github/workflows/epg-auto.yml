@@ -11,6 +11,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -30,54 +32,12 @@ jobs:
         with:
           commit_message: auto update epg
           file_pattern: "epg.xml.gz"
-          skip_fetch: true
 
-      - name: Upload epg.xml.gz to Gitee
+      - name: Sync to Gitee
         run: |
-          python3 - <<PY
-          import requests
-          import base64
-          import time
-
-          GITEE_TOKEN = "94589954b27ad74afcee84852eb276ac"
-          OWNER = "lgz-sincerely"
-          REPO = "ku9-epg"
-          FILE_NAME = "epg.xml.gz"
-          BRANCH = "master"
-          COMMIT_MSG = "sync from github auto epg"
-
-          api_url = f"https://gitee.com/api/v5/repos/{OWNER}/{REPO}/contents/{FILE_NAME}"
-          print(f"读取文件 {FILE_NAME}")
-          with open(FILE_NAME, "rb") as f:
-              file_bytes = f.read()
-          b64_content = base64.b64encode(file_bytes).decode("utf-8")
-          print(f"文件大小：{len(file_bytes)} bytes")
-
-          sha = None
-          try:
-              get_resp = requests.get(api_url, params={"access_token": GITEE_TOKEN, "ref": BRANCH}, timeout=15)
-              print(f"GET 返回码：{get_resp.status_code}")
-              if get_resp.status_code == 200:
-                  data = get_resp.json()
-                  if isinstance(data, dict) and "sha" in data:
-                      sha = data["sha"]
-                      print(f"拿到 sha: {sha}")
-          except Exception as e:
-              print(f"GET 异常：{e}")
-
-          payload = {
-              "access_token": GITEE_TOKEN,
-              "content": b64_content,
-              "message": COMMIT_MSG,
-              "ref": BRANCH
-          }
-          if sha:
-              payload["sha"] = sha
-
-          try:
-              resp = requests.post(api_url, json=payload, timeout=20)
-              print("POST 状态码：", resp.status_code)
-              print("POST 返回：", resp.text)
-          except Exception as e:
-              print(f"POST 异常：{e}")
-          PY
+          git config --global user.name "lgz-sincerely"
+          git config --global user.email "xxx@xxx.com"
+          GITEE_PAT="94589954b27ad74afcee84852eb276ac"
+          GITEE_REPO="https://lgz-sincerely:${GITEE_PAT}@gitee.com/lgz-sincerely/ku9-epg.git"
+          git remote add gitee "$GITEE_REPO"
+          git push -f gitee HEAD:master
