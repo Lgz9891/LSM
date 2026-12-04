@@ -89,6 +89,14 @@ try:
     for prog in xml.xpath("./programme"):
         prog = copy.deepcopy(prog)
         remove_icons(prog)
+        start = prog.get("start")
+        stop = prog.get("stop")
+        match_start = re_time14.search(start) if start else None
+        match_stop = re_time14.search(stop) if stop else None
+        if match_start:
+            prog.set("start", match_start.group() + " +0800")
+        if match_stop:
+            prog.set("stop", match_stop.group() + " +0800")
         programme_list.append(prog)
 
     print("✅ 外部日本EPG完成")
