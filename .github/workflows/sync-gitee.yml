@@ -29,8 +29,12 @@ jobs:
               file_bytes = f.read()
           b64_content = base64.b64encode(file_bytes).decode("utf-8")
 
+          sha = None
           get_resp = requests.get(api_url, params={"access_token": GITEE_TOKEN, "ref": BRANCH})
-          sha = get_resp.json()["sha"] if get_resp.status_code == 200 else None
+          if get_resp.status_code == 200:
+              data = get_resp.json()
+              if isinstance(data, dict) and "sha" in data:
+                  sha = data["sha"]
 
           payload = {
               "access_token": GITEE_TOKEN,
