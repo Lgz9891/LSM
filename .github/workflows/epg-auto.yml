@@ -11,8 +11,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -27,17 +25,8 @@ jobs:
       - name: Run EPG script
         run: python epg.py
 
-      - name: Commit & Push to GitHub
+      - name: Commit & Push
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: auto update epg
           file_pattern: "epg.xml.gz"
-
-      - name: Sync to Gitee
-        run: |
-          git config --global user.name "lgz-sincerely"
-          git config --global user.email "xxx@xxx.com"
-          GITEE_PAT="94589954b27ad74afcee84852eb276ac"
-          GITEE_REPO="https://lgz-sincerely:${GITEE_PAT}@gitee.com/lgz-sincerely/ku9-epg.git"
-          git remote add gitee "$GITEE_REPO"
-          git push -f gitee HEAD:master
