@@ -30,12 +30,14 @@ jobs:
         with:
           commit_message: auto update epg
           file_pattern: "epg.xml.gz"
-          
+          skip_fetch: true
+
       - name: Upload epg.xml.gz to Gitee
         run: |
           python3 - <<PY
           import requests
           import base64
+          import time
 
           GITEE_TOKEN = "94589954b27ad74afcee84852eb276ac"
           OWNER = "lgz-sincerely"
@@ -45,16 +47,23 @@ jobs:
           COMMIT_MSG = "sync from github auto epg"
 
           api_url = f"https://gitee.com/api/v5/repos/{OWNER}/{REPO}/contents/{FILE_NAME}"
+          print(f"读取文件 {FILE_NAME}")
           with open(FILE_NAME, "rb") as f:
               file_bytes = f.read()
           b64_content = base64.b64encode(file_bytes).decode("utf-8")
+          print(f"文件大小：{len(file_bytes)} bytes")
 
           sha = None
-          get_resp = requests.get(api_url, params={"access_token": GITEE_TOKEN, "ref": BRANCH})
-          if get_resp.status_code == 200:
-              data = get_resp.json()
-              if isinstance(data, dict) and "sha" in data:
-                  sha = data["sha"]
+          try:
+              get_resp = requests.get(api_url, params={"access_token": GITEE_TOKEN, "ref": BRANCH}, timeout=15)
+              print(f"GET 返回码：{get_resp.status_code}")
+              if get_resp.status_code == 200:
+                  data = get_resp.json()
+                  if isinstance(data, dict) and "sha" in data:
+                      sha = data["sha"]
+                      print(f"拿到 sha: {sha}")
+          except Exception as e:
+              print(f"GET 异常：{e}")
 
           payload = {
               "access_token": GITEE_TOKEN,
@@ -65,7 +74,10 @@ jobs:
           if sha:
               payload["sha"] = sha
 
-          resp = requests.post(api_url, json=payload)
-          print("状态码：", resp.status_code)
-          print("返回信息：", resp.text)
+          try:
+              resp = requests.post(api_url, json=payload, timeout=20)
+              print("POST 状态码：", resp.status_code)
+              print("POST 返回：", resp.text)
+          except Exception as e:
+              print(f"POST 异常：{e}")
           PY
