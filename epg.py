@@ -62,9 +62,9 @@ for r in REGIONS:
                 m_s = re_time14.search(s) if s else None
                 m_e = re_time14.search(e) if e else None
                 if m_s:
-                    prog.set("start", m_s.group() + " +0900")
+                    prog.set("start", m_s.group() + " +0800")
                 if m_e:
-                    prog.set("stop", m_e.group() + " +0900")
+                    prog.set("stop", m_e.group() + " +0800")
             programme_list.append(prog)
         print(f"✅ epg.pw {r} 完成")
     except Exception as err:
