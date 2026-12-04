@@ -2,12 +2,8 @@ name: Auto Update EPG
 
 on:
   schedule:
-    # 原有任务：北京时间早上 06:10 (UTC 22:10)
     - cron: '11 22 * * *'
-    
-    # 新增任务：北京时间下午 14:00
-    # 使用 timezone 字段直接指定亚洲/上海时区      
-  workflow_dispatch: # 保留手动触发
+  workflow_dispatch:
 
 jobs:
   run-epg:
@@ -34,6 +30,5 @@ jobs:
       - name: Commit & Push
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          # 务必添加 [skip ci] 防止推送后无限循环触发
           commit_message: "chore: auto update epg [skip ci]"
           file_pattern: "epg.xml.gz"
