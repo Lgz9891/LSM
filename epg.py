@@ -22,13 +22,13 @@ def remove_icons(element):
 
 re_time14 = re.compile(r"\d{14}")
 
-REGIONS = ["CN", "HK", "TW", "JP"]
+REGIONS = ["HK", "TW", "JP"]
 EXTERN_JP_GZ_URL = "https://svenouu.github.io/jp-epg/epg-merged.xml.gz"
 OUTPUT_GZ = "epg.xml.gz"
 
 tv_root = etree.Element("tv", attrib={
     "generator-info-name": "ku9epg merge",
-    "source-info-name": "epg.pw CN/HK/TW/JP + svenouu jp-epg"
+    "source-info-name": "epg.pw HK/TW/JP + svenouu jp-epg"
 })
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
