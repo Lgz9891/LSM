@@ -2,7 +2,7 @@ name: Auto Update EPG
 
 on:
   schedule:
-    - cron: '11 14 * * *'
+    - cron: '11 22 * * *'
   workflow_dispatch:
 
 jobs:
