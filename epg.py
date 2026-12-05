@@ -1,27 +1,21 @@
 import os
 os.environ["PYTHONUTF8"] = "1"
-
 import gzip
 import copy
 import re
 from io import BytesIO
-
 import requests
 from lxml import etree
-
 
 def clean_xml_illegal_chars(raw_text):
     illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
     return illegal_re.sub('', raw_text)
 
-
 def remove_icons(element):
     for icon in element.xpath(".//icon"):
         icon.getparent().remove(icon)
 
-
 re_time14 = re.compile(r"\d{14}")
-
 REGIONS = ["HK", "TW", "JP"]
 EXTERN_JP_GZ_URL = "https://svenouu.github.io/jp-epg/epg-merged.xml.gz"
 OUTPUT_GZ = "epg.xml.gz"
@@ -30,6 +24,7 @@ tv_root = etree.Element("tv", attrib={
     "generator-info-name": "ku9epg merge",
     "source-info-name": "epg.pw HK/TW/JP + svenouu jp-epg"
 })
+
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -49,12 +44,10 @@ for region in REGIONS:
         raw_str = raw_gz.decode("utf-8", errors="replace")
         clean_str = clean_xml_illegal_chars(raw_str)
         xml = etree.fromstring(clean_str.encode("utf-8"))
-
         for ch in xml.xpath("./channel"):
             ch = copy.deepcopy(ch)
             remove_icons(ch)
             channel_list.append(ch)
-
         for prog in xml.xpath("./programme"):
             prog = copy.deepcopy(prog)
             remove_icons(prog)
@@ -67,7 +60,6 @@ for region in REGIONS:
             if match_stop:
                 prog.set("stop", match_stop.group() + " +0800")
             programme_list.append(prog)
-
         print(f"✅ epg.pw {region} 完成")
     except Exception as err:
         print(f"❌ epg.pw {region} 失败：{err}")
@@ -80,17 +72,14 @@ try:
     raw_str = raw_gz.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-
     for ch in xml.xpath("./channel"):
         ch = copy.deepcopy(ch)
         remove_icons(ch)
         channel_list.append(ch)
-
     for prog in xml.xpath("./programme"):
         prog = copy.deepcopy(prog)
         remove_icons(prog)
         programme_list.append(prog)
-
     print("✅ 外部日本EPG完成")
 except Exception as err:
     print(f"⚠️ 外部日本源拉取失败：{err}")
@@ -106,7 +95,8 @@ tree.write(buf, encoding="utf-8", xml_declaration=True)
 buf.seek(0)
 xml_data = buf.read()
 
+# 每次生成強制改gzip mtime，強制檔案二進位變化，繞過git內容相同不提交問題
 with open(OUTPUT_GZ, "wb") as f:
-    f.write(gzip.compress(xml_data, mtime=0))
+    f.write(gzip.compress(xml_data))
 
-print(f"\n🎉全部完成 -> 只保留 {OUTPUT_GZ}")
+print(f"\n🎉全部完成 -> 生成 {OUTPUT_GZ}")
