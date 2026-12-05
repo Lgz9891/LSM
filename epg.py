@@ -6,6 +6,7 @@ import re
 from io import BytesIO
 import requests
 from lxml import etree
+from datetime import datetime, timezone, timedelta
 
 def clean_xml_illegal_chars(raw_text):
     illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
@@ -14,6 +15,17 @@ def clean_xml_illegal_chars(raw_text):
 def remove_icons(element):
     for icon in element.xpath(".//icon"):
         icon.getparent().remove(icon)
+
+def remove_desc(element):
+    for desc in element.xpath(".//desc"):
+        desc.getparent().remove(desc)
+
+def parse_epg_time(s):
+    m = re.match(r"(\d{14})", s)
+    if not m:
+        return None
+    dt_str = m.group(1)
+    return datetime.strptime(dt_str, "%Y%m%d%H%M%S").replace(tzinfo=timezone(timedelta(hours=8)))
 
 re_time14 = re.compile(r"\d{14}")
 REGIONS = ["HK", "TW", "JP"]
@@ -30,6 +42,10 @@ headers = {
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
                   "Chrome/120.0.0.0 Safari/537.36"
 }
+
+# 北京时间今天零点，作为节目过滤分界线
+now_bj = datetime.now(timezone(timedelta(hours=8)))
+today_start_bj = now_bj.replace(hour=0, minute=0, second=0, microsecond=0)
 
 channel_list = []
 programme_list = []
@@ -51,6 +67,7 @@ for region in REGIONS:
         for prog in xml.xpath("./programme"):
             prog = copy.deepcopy(prog)
             remove_icons(prog)
+            remove_desc(prog)
             start = prog.get("start")
             stop = prog.get("stop")
             match_start = re_time14.search(start) if start else None
@@ -59,7 +76,10 @@ for region in REGIONS:
                 prog.set("start", match_start.group() + " +0800")
             if match_stop:
                 prog.set("stop", match_stop.group() + " +0800")
-            programme_list.append(prog)
+            # 过滤：只保留今天0点及以后开播的节目
+            st = parse_epg_time(start)
+            if st is not None and st >= today_start_bj:
+                programme_list.append(prog)
         print(f"✅ epg.pw {region} 完成")
     except Exception as err:
         print(f"❌ epg.pw {region} 失败：{err}")
@@ -79,7 +99,12 @@ try:
     for prog in xml.xpath("./programme"):
         prog = copy.deepcopy(prog)
         remove_icons(prog)
-        programme_list.append(prog)
+        remove_desc(prog)
+        start = prog.get("start")
+        # 过滤：只保留今天0点及以后开播的节目
+        st = parse_epg_time(start)
+        if st is not None and st >= today_start_bj:
+            programme_list.append(prog)
     print("✅ 外部日本EPG完成")
 except Exception as err:
     print(f"⚠️ 外部日本源拉取失败：{err}")
@@ -95,8 +120,8 @@ tree.write(buf, encoding="utf-8", xml_declaration=True)
 buf.seek(0)
 xml_data = buf.read()
 
-# 每次生成強制改gzip mtime，強制檔案二進位變化，繞過git內容相同不提交問題
+# mtime=0，时间戳固定，以后支持内容变化才提交
 with open(OUTPUT_GZ, "wb") as f:
-    f.write(gzip.compress(xml_data))
+    f.write(gzip.compress(xml_data, mtime=0))
 
 print(f"\n🎉全部完成 -> 生成 {OUTPUT_GZ}")
