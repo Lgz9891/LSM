@@ -2,7 +2,7 @@ name: Auto Update EPG
 
 on:
   schedule:
-    - cron: '0 4 * * *'
+    - cron: '30 4 * * *'
   workflow_dispatch:
 
 permissions:
