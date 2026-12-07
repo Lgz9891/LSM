@@ -35,13 +35,14 @@ jobs:
           pip install requests lxml
 
       - name: Run EPG script
+        working-directory: MS
         run: python epg.py
 
       - name: Commit & push only when file changed
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add epg.xml.gz
+          git add MS/epg.xml.gz
           if ! git diff --cached --quiet; then
             git commit -m "chore: update epg [skip ci]"
             git push origin HEAD:main
