@@ -29,7 +29,7 @@ REGIONS = ["HK", "TW", "JP", "MY", "VN", "US", "SG"]
 EXTERN_JP_GZ_URL = "https://svenouu.github.io/jp-epg/epg-merged.xml.gz"
 OUTPUT_GZ = "epg.xml.gz"
 
-# ========== 读取手机维护的映射白名单 ==========
+# ========== 加载频道映射白名单 ==========
 try:
     with open("channel_map.json", "r", encoding="utf-8") as f:
         ID_MAP = json.load(f)
@@ -37,6 +37,15 @@ try:
 except Exception as e:
     print(f"❌ channel_map.json 读取失败：{e}")
     exit(1)
+
+# ========== 加载独立外部排除列表 ban_list.json ==========
+try:
+    with open("ban_list.json", "r", encoding="utf-8") as f:
+        BAN_LIST = json.load(f)
+    print(f"✅ 成功加载外部排除列表 ban_list.json")
+except Exception as e:
+    print(f"⚠️ ban_list.json 读取失败，不执行源ID屏蔽：{e}")
+    BAN_LIST = {}
 
 tv_root = etree.Element("tv")
 
@@ -63,11 +72,24 @@ for region in REGIONS:
         raw_str = raw_gz.decode("utf-8", errors="replace")
         clean_str = clean_xml_illegal_chars(raw_str)
         xml = etree.fromstring(clean_str.encode("utf-8"))
+
+        # 读取ban_list对当前region做ID屏蔽
+        if region in BAN_LIST:
+            ban_ids = BAN_LIST[region]
+            if isinstance(ban_ids, list) and len(ban_ids) > 0:
+                bad_progs = []
+                for p in xml.xpath("./programme"):
+                    cid = p.get("channel")
+                    if cid in ban_ids:
+                        bad_progs.append(p)
+                for bad_p in bad_progs:
+                    bad_p.getparent().remove(bad_p)
+                print(f"ℹ️ {region} 已屏蔽原始ID: {ban_ids}")
+
         for ch in xml.xpath("./channel"):
             ch = copy.deepcopy(ch)
             remove_icons(ch)
             old_id = ch.get("id")
-            # 白名单过滤 + ID替换
             if old_id not in ID_MAP:
                 continue
             ch.set("id", ID_MAP[old_id])
@@ -76,7 +98,6 @@ for region in REGIONS:
             prog = copy.deepcopy(prog)
             remove_icons(prog)
             old_ch_id = prog.get("channel")
-            # 节目对应的频道不在白名单，直接丢掉
             if old_ch_id not in ID_MAP:
                 continue
             prog.set("channel", ID_MAP[old_ch_id])
@@ -106,7 +127,7 @@ for region in REGIONS:
     except Exception as err:
         print(f"❌ epg.pw {region} 失败：{err}")
 
-# 日本源
+# 日本外部源
 try:
     print(f"\n拉取外部源：{EXTERN_JP_GZ_URL}")
     resp = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
@@ -133,7 +154,6 @@ try:
 
         start = prog.get("start")
         stop = prog.get("stop")
-
         st = parse_epg_time(start)
         et = parse_epg_time(stop)
         keep = False
@@ -143,7 +163,6 @@ try:
         elif st is not None:
             if st > yesterday_start_bj:
                 keep = True
-
         if keep:
             programme_list.append(prog)
     print("✅ 外部日本EPG完成")
