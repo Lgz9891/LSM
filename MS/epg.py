@@ -252,6 +252,132 @@ try:
 except Exception as err:
     print(f"⚠️ kuke31 源拉取失败：{err}")
 
+# ==========新增 天津、上海、北京==========
+#天津
+try:
+    url_tj = "http://www.tjblwhcm.com:8089/xmltv.xml"
+    print(f"\n拉取外部源：{url_tj}")
+    resp = requests.get(url_tj, headers=headers, timeout=90)
+    resp.raise_for_status()
+    raw_str = resp.content.decode("utf-8", errors="replace")
+    clean_str = clean_xml_illegal_chars(raw_str)
+    xml = etree.fromstring(clean_str.encode("utf-8"))
+    for ch in xml.xpath("./channel"):
+        ch = copy.deepcopy(ch)
+        remove_icons(ch)
+        old_id = ch.get("id")
+        if old_id not in ID_MAP:
+            continue
+        ch.set("id", ID_MAP[old_id])
+        channel_list.append(ch)
+    for prog in xml.xpath("./programme"):
+        prog = copy.deepcopy(prog)
+        remove_icons(prog)
+        old_ch_id = prog.get("channel")
+        if old_ch_id not in ID_MAP:
+            continue
+        prog.set("channel", ID_MAP[old_ch_id])
+        start = prog.get("start")
+        stop = prog.get("stop")
+        st = parse_epg_time(start)
+        et = parse_epg_time(stop)
+        keep = False
+        if et is not None:
+            if et > yesterday_start_bj:
+                keep = True
+        elif st is not None:
+            if st > yesterday_start_bj:
+                keep = True
+        if keep:
+            programme_list.append(prog)
+    print("✅ 天津 外部源完成")
+except Exception as err:
+    print(f"⚠️ 天津源拉取失败：{err}")
+
+#上海
+try:
+    url_sh = "https://epg.deny.vip/sh/tel-epg.xml"
+    print(f"\n拉取外部源：{url_sh}")
+    resp = requests.get(url_sh, headers=headers, timeout=90)
+    resp.raise_for_status()
+    raw_str = resp.content.decode("utf-8", errors="replace")
+    clean_str = clean_xml_illegal_chars(raw_str)
+    xml = etree.fromstring(clean_str.encode("utf-8"))
+    for ch in xml.xpath("./channel"):
+        ch = copy.deepcopy(ch)
+        remove_icons(ch)
+        old_id = ch.get("id")
+        if old_id not in ID_MAP:
+            continue
+        ch.set("id", ID_MAP[old_id])
+        channel_list.append(ch)
+    for prog in xml.xpath("./programme"):
+        prog = copy.deepcopy(prog)
+        remove_icons(prog)
+        old_ch_id = prog.get("channel")
+        if old_ch_id not in ID_MAP:
+            continue
+        prog.set("channel", ID_MAP[old_ch_id])
+        start = prog.get("start")
+        stop = prog.get("stop")
+        st = parse_epg_time(start)
+        et = parse_epg_time(stop)
+        keep = False
+        if et is not None:
+            if et > yesterday_start_bj:
+                keep = True
+        elif st is not None:
+            if st > yesterday_start_bj:
+                keep = True
+        if keep:
+            programme_list.append(prog)
+    print("✅ 上海 外部源完成")
+except Exception as err:
+    print(f"⚠️ 上海源拉取失败：{err}")
+
+#北京 gz压缩
+try:
+    url_bj = "https://github.com/zzzz0317/beijing-unicom-iptv-playlist/raw/main/epg.xml.gz"
+    print(f"\n拉取外部源：{url_bj}")
+    resp = requests.get(url_bj, headers=headers, timeout=90)
+    resp.raise_for_status()
+    raw_gz = gzip.decompress(resp.content)
+    raw_str = raw_gz.decode("utf-8", errors="replace")
+    clean_str = clean_xml_illegal_chars(raw_str)
+    xml = etree.fromstring(clean_str.encode("utf-8"))
+    for ch in xml.xpath("./channel"):
+        ch = copy.deepcopy(ch)
+        remove_icons(ch)
+        old_id = ch.get("id")
+        if old_id not in ID_MAP:
+            continue
+        ch.set("id", ID_MAP[old_id])
+        channel_list.append(ch)
+    for prog in xml.xpath("./programme"):
+        prog = copy.deepcopy(prog)
+        remove_icons(prog)
+        old_ch_id = prog.get("channel")
+        if old_ch_id not in ID_MAP:
+            continue
+        prog.set("channel", ID_MAP[old_ch_id])
+        start = prog.get("start")
+        stop = prog.get("stop")
+        st = parse_epg_time(start)
+        et = parse_epg_time(stop)
+        keep = False
+        if et is not None:
+            if et > yesterday_start_bj:
+                keep = True
+        elif st is not None:
+            if st > yesterday_start_bj:
+                keep = True
+        if keep:
+            programme_list.append(prog)
+    print("✅ 北京 外部源完成")
+except Exception as err:
+    print(f"⚠️ 北京源拉取失败：{err}")
+# ==========新增结束==========
+
 for ch in channel_list:
     tv_root.append(ch)
 for prog in programme_list:
