@@ -24,7 +24,7 @@ def parse_epg_time(s):
     dt_str = m.group(1)
     return datetime.strptime(dt_str, "%Y%m%d%H%M%S").replace(tzinfo=timezone(timedelta(hours=8)))
 
-REGIONS = ["HK", "TW", "JP", "MY", "VN", "US", "SG"]
+REGIONS = ["CN", "HK", "TW", "JP", "MY", "VN", "US", "SG"]
 EXTERN_JP_GZ_URL = "https://svenouu.github.io/jp-epg/epg-merged.xml.gz"
 OUTPUT_GZ = "epg.xml.gz"
 
