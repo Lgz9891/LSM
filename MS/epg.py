@@ -24,27 +24,26 @@ def parse_epg_time(s):
     dt_str = m.group(1)
     return datetime.strptime(dt_str, "%Y%m%d%H%M%S").replace(tzinfo=timezone(timedelta(hours=8)))
 
-re_time14 = re.compile(r"\d{14}")
 REGIONS = ["HK", "TW", "JP", "MY", "VN", "US", "SG"]
 EXTERN_JP_GZ_URL = "https://svenouu.github.io/jp-epg/epg-merged.xml.gz"
 OUTPUT_GZ = "epg.xml.gz"
 
-# ========== 加载频道映射白名单 ==========
+# ========== 加载频道映射 ==========
 try:
     with open("channel_map.json", "r", encoding="utf-8") as f:
         ID_MAP = json.load(f)
-    print(f"✅ 成功加载频道映射，一共 {len(ID_MAP)} 个频道白名单")
+    print(f"✅ 成功加载频道映射，一共 {len(ID_MAP)} 个频道")
 except Exception as e:
     print(f"❌ channel_map.json 读取失败：{e}")
     exit(1)
 
-# ========== 加载独立外部排除列表 ban_list.json ==========
+# ========== 加载 ban_list.json ==========
 try:
     with open("ban_list.json", "r", encoding="utf-8") as f:
         BAN_LIST = json.load(f)
-    print(f"✅ 成功加载外部排除列表 ban_list.json")
+    print("✅ 成功加载 ban_list.json")
 except Exception as e:
-    print(f"⚠️ ban_list.json 读取失败，不执行源ID屏蔽：{e}")
+    print(f"⚠️ ban_list.json 读取失败，不执行屏蔽：{e}")
     BAN_LIST = {}
 
 tv_root = etree.Element("tv")
@@ -55,52 +54,60 @@ headers = {
                   "Chrome/120.0.0.0 Safari/537.36"
 }
 
-# 北京时间，昨天0点作为分界线
 now_bj = datetime.now(timezone(timedelta(hours=8)))
-yesterday_start_bj = (now_bj - timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+yesterday_start_bj = (now_bj - timedelta(days=1)).replace(
+    hour=0, minute=0, second=0, microsecond=0
+)
 
 channel_list = []
 programme_list = []
 
 
-def process_xml_data(xml, source_tag, is_epg_pw_region=False):
+def process_xml_data(xml, source_tag):
     """
-    处理xml对象
-    source_tag: 源标记，例如 heiptv / kuke31 / tj / sh / bj
-    is_epg_pw_region: epg.pw的region源不走复合key，直接old_id查询
+    规则：
+    1. 先查 TAG|原始ID
+    2. 没写 TAG|ID，再查纯原始ID
+    3. 两个都没有就不提取
     """
     # channel
     for ch in xml.xpath("./channel"):
         ch = copy.deepcopy(ch)
         remove_icons(ch)
         old_id = ch.get("id")
-        if is_epg_pw_region:
-            map_key = old_id
+        compound_key = f"{source_tag}|{old_id}"
+
+        if compound_key in ID_MAP:
+            final_id = ID_MAP[compound_key]
+        elif old_id in ID_MAP:
+            final_id = ID_MAP[old_id]
         else:
-            map_key = f"{source_tag}|{old_id}"
-        if map_key not in ID_MAP:
             continue
-        final_id = ID_MAP[map_key]
+
         ch.set("id", final_id)
         channel_list.append(ch)
+
     # programme
     for prog in xml.xpath("./programme"):
         prog = copy.deepcopy(prog)
         remove_icons(prog)
         old_ch_id = prog.get("channel")
-        if is_epg_pw_region:
-            map_key = old_ch_id
+        compound_key = f"{source_tag}|{old_ch_id}"
+
+        if compound_key in ID_MAP:
+            final_id = ID_MAP[compound_key]
+        elif old_ch_id in ID_MAP:
+            final_id = ID_MAP[old_ch_id]
         else:
-            map_key = f"{source_tag}|{old_ch_id}"
-        if map_key not in ID_MAP:
             continue
-        final_id = ID_MAP[map_key]
+
         prog.set("channel", final_id)
 
         start = prog.get("start")
         stop = prog.get("stop")
         st = parse_epg_time(start)
         et = parse_epg_time(stop)
+
         keep = False
         if et is not None:
             if et > yesterday_start_bj:
@@ -108,23 +115,24 @@ def process_xml_data(xml, source_tag, is_epg_pw_region=False):
         elif st is not None:
             if st > yesterday_start_bj:
                 keep = True
+
         if keep:
             programme_list.append(prog)
 
 
-# ========= epg.pw 各region （保持原有逻辑，不做复合key） =========
+# ========== epg.pw ==========
 for region in REGIONS:
     url = f"https://epg.pw/xmltv/epg_{region}.xml.gz"
     try:
         print(f"拉取 epg.pw -> {region}")
         resp = requests.get(url, headers=headers, timeout=60)
         resp.raise_for_status()
+
         raw_gz = gzip.decompress(resp.content)
         raw_str = raw_gz.decode("utf-8", errors="replace")
         clean_str = clean_xml_illegal_chars(raw_str)
         xml = etree.fromstring(clean_str.encode("utf-8"))
 
-        # ban_list屏蔽
         if region in BAN_LIST:
             ban_ids = BAN_LIST[region]
             if isinstance(ban_ids, list) and len(ban_ids) > 0:
@@ -135,108 +143,121 @@ for region in REGIONS:
                         bad_progs.append(p)
                 for bad_p in bad_progs:
                     bad_p.getparent().remove(bad_p)
-                print(f"ℹ️ {region} 已屏蔽原始ID: {ban_ids}")
+                print(f"ℹ️ {region} 已屏蔽原始ID：{ban_ids}")
 
-        process_xml_data(xml, source_tag=region, is_epg_pw_region=True)
+        process_xml_data(xml, region)
         print(f"✅ epg.pw {region} 完成")
     except Exception as err:
         print(f"❌ epg.pw {region} 失败：{err}")
 
 
-# 日本外部源
+# ========== 外部日本源 JPE ==========
 try:
     print(f"\n拉取外部源：{EXTERN_JP_GZ_URL}")
     resp = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
     resp.raise_for_status()
+
     raw_gz = gzip.decompress(resp.content)
     raw_str = raw_gz.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    process_xml_data(xml, source_tag="jp_ext", is_epg_pw_region=False)
-    print("✅ 外部日本EPG完成")
+
+    process_xml_data(xml, "JPE")
+    print("✅ 外部日本 EPG 完成")
 except Exception as err:
     print(f"⚠️ 外部日本源拉取失败：{err}")
 
 
-# heiptv.xml
+# ========== heiptv HB ==========
 try:
     url_hei = "http://epg.mb6.top/heiptv.xml"
     print(f"\n拉取外部源：{url_hei}")
     resp = requests.get(url_hei, headers=headers, timeout=90)
     resp.raise_for_status()
+
     raw_str = resp.content.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    process_xml_data(xml, source_tag="heiptv", is_epg_pw_region=False)
-    print("✅ heiptv 外部源完成")
+
+    process_xml_data(xml, "HB")
+    print("✅ heiptv 完成")
 except Exception as err:
     print(f"⚠️ heiptv 源拉取失败：{err}")
 
 
-# kuke31 all.xml.gz
+# ========== kuke31 KK ==========
 try:
     url_kuke = "https://raw.githubusercontent.com/kuke31/xmlgz/main/all.xml.gz"
     print(f"\n拉取外部源：{url_kuke}")
     resp = requests.get(url_kuke, headers=headers, timeout=90)
     resp.raise_for_status()
+
     raw_gz = gzip.decompress(resp.content)
     raw_str = raw_gz.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    process_xml_data(xml, source_tag="kuke31", is_epg_pw_region=False)
-    print("✅ kuke31 外部源完成")
+
+    process_xml_data(xml, "KK")
+    print("✅ kuke31 完成")
 except Exception as err:
     print(f"⚠️ kuke31 源拉取失败：{err}")
 
 
-# ==========新增 天津、上海、北京==========
-#天津
+# ========== 天津 TJ ==========
 try:
     url_tj = "http://www.tjblwhcm.com:8089/xmltv.xml"
     print(f"\n拉取外部源：{url_tj}")
     resp = requests.get(url_tj, headers=headers, timeout=90)
     resp.raise_for_status()
+
     raw_str = resp.content.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    process_xml_data(xml, source_tag="tj", is_epg_pw_region=False)
-    print("✅ 天津 外部源完成")
+
+    process_xml_data(xml, "TJ")
+    print("✅ 天津完成")
 except Exception as err:
     print(f"⚠️ 天津源拉取失败：{err}")
 
-#上海
+
+# ========== 上海 SH ==========
 try:
     url_sh = "https://epg.deny.vip/sh/tel-epg.xml"
     print(f"\n拉取外部源：{url_sh}")
     resp = requests.get(url_sh, headers=headers, timeout=90)
     resp.raise_for_status()
+
     raw_str = resp.content.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    process_xml_data(xml, source_tag="sh", is_epg_pw_region=False)
-    print("✅ 上海 外部源完成")
+
+    process_xml_data(xml, "SH")
+    print("✅ 上海完成")
 except Exception as err:
     print(f"⚠️ 上海源拉取失败：{err}")
 
-#北京 gz压缩
+
+# ========== 北京 BJ ==========
 try:
     url_bj = "https://github.com/zzzz0317/beijing-unicom-iptv-playlist/raw/main/epg.xml.gz"
     print(f"\n拉取外部源：{url_bj}")
     resp = requests.get(url_bj, headers=headers, timeout=90)
     resp.raise_for_status()
+
     raw_gz = gzip.decompress(resp.content)
     raw_str = raw_gz.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    process_xml_data(xml, source_tag="bj", is_epg_pw_region=False)
-    print("✅ 北京 外部源完成")
+
+    process_xml_data(xml, "BJ")
+    print("✅ 北京完成")
 except Exception as err:
     print(f"⚠️ 北京源拉取失败：{err}")
-# ==========新增结束==========
 
 
 for ch in channel_list:
     tv_root.append(ch)
+
 for prog in programme_list:
     tv_root.append(prog)
 
