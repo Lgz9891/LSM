@@ -63,13 +63,34 @@ channel_list = []
 programme_list = []
 
 
+def apply_ban(xml, source_tag):
+    """按源标记屏蔽对应原始ID的节目，所有源统一生效"""
+    ban_ids = BAN_LIST.get(source_tag, [])
+    if not isinstance(ban_ids, list) or not ban_ids:
+        return
+
+    bad_progs = []
+    for p in xml.xpath("./programme"):
+        cid = p.get("channel")
+        if cid in ban_ids:
+            bad_progs.append(p)
+
+    for bad_p in bad_progs:
+        bad_p.getparent().remove(bad_p)
+
+    print(f"ℹ️ {source_tag} 已屏蔽原始ID：{ban_ids}")
+
+
 def process_xml_data(xml, source_tag):
     """
     规则：
-    1. 先查 TAG|原始ID
-    2. 没写 TAG|ID，再查纯原始ID
-    3. 两个都没有就不提取
+    1. 先执行 ban_list 屏蔽
+    2. 先查 TAG|原始ID
+    3. 没写 TAG|ID，再查纯原始ID
+    4. 两个都没有就不提取
     """
+    apply_ban(xml, source_tag)
+
     # channel
     for ch in xml.xpath("./channel"):
         ch = copy.deepcopy(ch)
@@ -132,18 +153,6 @@ for region in REGIONS:
         raw_str = raw_gz.decode("utf-8", errors="replace")
         clean_str = clean_xml_illegal_chars(raw_str)
         xml = etree.fromstring(clean_str.encode("utf-8"))
-
-        if region in BAN_LIST:
-            ban_ids = BAN_LIST[region]
-            if isinstance(ban_ids, list) and len(ban_ids) > 0:
-                bad_progs = []
-                for p in xml.xpath("./programme"):
-                    cid = p.get("channel")
-                    if cid in ban_ids:
-                        bad_progs.append(p)
-                for bad_p in bad_progs:
-                    bad_p.getparent().remove(bad_p)
-                print(f"ℹ️ {region} 已屏蔽原始ID：{ban_ids}")
 
         process_xml_data(xml, region)
         print(f"✅ epg.pw {region} 完成")
