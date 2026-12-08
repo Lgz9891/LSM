@@ -62,6 +62,57 @@ yesterday_start_bj = (now_bj - timedelta(days=1)).replace(hour=0, minute=0, seco
 channel_list = []
 programme_list = []
 
+
+def process_xml_data(xml, source_tag, is_epg_pw_region=False):
+    """
+    处理xml对象
+    source_tag: 源标记，例如 heiptv / kuke31 / tj / sh / bj
+    is_epg_pw_region: epg.pw的region源不走复合key，直接old_id查询
+    """
+    # channel
+    for ch in xml.xpath("./channel"):
+        ch = copy.deepcopy(ch)
+        remove_icons(ch)
+        old_id = ch.get("id")
+        if is_epg_pw_region:
+            map_key = old_id
+        else:
+            map_key = f"{source_tag}|{old_id}"
+        if map_key not in ID_MAP:
+            continue
+        final_id = ID_MAP[map_key]
+        ch.set("id", final_id)
+        channel_list.append(ch)
+    # programme
+    for prog in xml.xpath("./programme"):
+        prog = copy.deepcopy(prog)
+        remove_icons(prog)
+        old_ch_id = prog.get("channel")
+        if is_epg_pw_region:
+            map_key = old_ch_id
+        else:
+            map_key = f"{source_tag}|{old_ch_id}"
+        if map_key not in ID_MAP:
+            continue
+        final_id = ID_MAP[map_key]
+        prog.set("channel", final_id)
+
+        start = prog.get("start")
+        stop = prog.get("stop")
+        st = parse_epg_time(start)
+        et = parse_epg_time(stop)
+        keep = False
+        if et is not None:
+            if et > yesterday_start_bj:
+                keep = True
+        elif st is not None:
+            if st > yesterday_start_bj:
+                keep = True
+        if keep:
+            programme_list.append(prog)
+
+
+# ========= epg.pw 各region （保持原有逻辑，不做复合key） =========
 for region in REGIONS:
     url = f"https://epg.pw/xmltv/epg_{region}.xml.gz"
     try:
@@ -73,7 +124,7 @@ for region in REGIONS:
         clean_str = clean_xml_illegal_chars(raw_str)
         xml = etree.fromstring(clean_str.encode("utf-8"))
 
-        # 读取ban_list对当前region做ID屏蔽
+        # ban_list屏蔽
         if region in BAN_LIST:
             ban_ids = BAN_LIST[region]
             if isinstance(ban_ids, list) and len(ban_ids) > 0:
@@ -86,46 +137,11 @@ for region in REGIONS:
                     bad_p.getparent().remove(bad_p)
                 print(f"ℹ️ {region} 已屏蔽原始ID: {ban_ids}")
 
-        for ch in xml.xpath("./channel"):
-            ch = copy.deepcopy(ch)
-            remove_icons(ch)
-            old_id = ch.get("id")
-            if old_id not in ID_MAP:
-                continue
-            ch.set("id", ID_MAP[old_id])
-            channel_list.append(ch)
-        for prog in xml.xpath("./programme"):
-            prog = copy.deepcopy(prog)
-            remove_icons(prog)
-            old_ch_id = prog.get("channel")
-            if old_ch_id not in ID_MAP:
-                continue
-            prog.set("channel", ID_MAP[old_ch_id])
-
-            start = prog.get("start")
-            stop = prog.get("stop")
-            match_start = re_time14.search(start) if start else None
-            match_stop = re_time14.search(stop) if stop else None
-            if match_start:
-                prog.set("start", match_start.group() + " +0800")
-            if match_stop:
-                prog.set("stop", match_stop.group() + " +0800")
-
-            st = parse_epg_time(start)
-            et = parse_epg_time(stop)
-            keep = False
-            if et is not None:
-                if et > yesterday_start_bj:
-                    keep = True
-            elif st is not None:
-                if st > yesterday_start_bj:
-                    keep = True
-
-            if keep:
-                programme_list.append(prog)
+        process_xml_data(xml, source_tag=region, is_epg_pw_region=True)
         print(f"✅ epg.pw {region} 完成")
     except Exception as err:
         print(f"❌ epg.pw {region} 失败：{err}")
+
 
 # 日本外部源
 try:
@@ -136,38 +152,11 @@ try:
     raw_str = raw_gz.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    for ch in xml.xpath("./channel"):
-        ch = copy.deepcopy(ch)
-        remove_icons(ch)
-        old_id = ch.get("id")
-        if old_id not in ID_MAP:
-            continue
-        ch.set("id", ID_MAP[old_id])
-        channel_list.append(ch)
-    for prog in xml.xpath("./programme"):
-        prog = copy.deepcopy(prog)
-        remove_icons(prog)
-        old_ch_id = prog.get("channel")
-        if old_ch_id not in ID_MAP:
-            continue
-        prog.set("channel", ID_MAP[old_ch_id])
-
-        start = prog.get("start")
-        stop = prog.get("stop")
-        st = parse_epg_time(start)
-        et = parse_epg_time(stop)
-        keep = False
-        if et is not None:
-            if et > yesterday_start_bj:
-                keep = True
-        elif st is not None:
-            if st > yesterday_start_bj:
-                keep = True
-        if keep:
-            programme_list.append(prog)
+    process_xml_data(xml, source_tag="jp_ext", is_epg_pw_region=False)
     print("✅ 外部日本EPG完成")
 except Exception as err:
     print(f"⚠️ 外部日本源拉取失败：{err}")
+
 
 # heiptv.xml
 try:
@@ -178,37 +167,11 @@ try:
     raw_str = resp.content.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    for ch in xml.xpath("./channel"):
-        ch = copy.deepcopy(ch)
-        remove_icons(ch)
-        old_id = ch.get("id")
-        if old_id not in ID_MAP:
-            continue
-        ch.set("id", ID_MAP[old_id])
-        channel_list.append(ch)
-    for prog in xml.xpath("./programme"):
-        prog = copy.deepcopy(prog)
-        remove_icons(prog)
-        old_ch_id = prog.get("channel")
-        if old_ch_id not in ID_MAP:
-            continue
-        prog.set("channel", ID_MAP[old_ch_id])
-        start = prog.get("start")
-        stop = prog.get("stop")
-        st = parse_epg_time(start)
-        et = parse_epg_time(stop)
-        keep = False
-        if et is not None:
-            if et > yesterday_start_bj:
-                keep = True
-        elif st is not None:
-            if st > yesterday_start_bj:
-                keep = True
-        if keep:
-            programme_list.append(prog)
+    process_xml_data(xml, source_tag="heiptv", is_epg_pw_region=False)
     print("✅ heiptv 外部源完成")
 except Exception as err:
     print(f"⚠️ heiptv 源拉取失败：{err}")
+
 
 # kuke31 all.xml.gz
 try:
@@ -220,37 +183,11 @@ try:
     raw_str = raw_gz.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    for ch in xml.xpath("./channel"):
-        ch = copy.deepcopy(ch)
-        remove_icons(ch)
-        old_id = ch.get("id")
-        if old_id not in ID_MAP:
-            continue
-        ch.set("id", ID_MAP[old_id])
-        channel_list.append(ch)
-    for prog in xml.xpath("./programme"):
-        prog = copy.deepcopy(prog)
-        remove_icons(prog)
-        old_ch_id = prog.get("channel")
-        if old_ch_id not in ID_MAP:
-            continue
-        prog.set("channel", ID_MAP[old_ch_id])
-        start = prog.get("start")
-        stop = prog.get("stop")
-        st = parse_epg_time(start)
-        et = parse_epg_time(stop)
-        keep = False
-        if et is not None:
-            if et > yesterday_start_bj:
-                keep = True
-        elif st is not None:
-            if st > yesterday_start_bj:
-                keep = True
-        if keep:
-            programme_list.append(prog)
+    process_xml_data(xml, source_tag="kuke31", is_epg_pw_region=False)
     print("✅ kuke31 外部源完成")
 except Exception as err:
     print(f"⚠️ kuke31 源拉取失败：{err}")
+
 
 # ==========新增 天津、上海、北京==========
 #天津
@@ -262,34 +199,7 @@ try:
     raw_str = resp.content.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    for ch in xml.xpath("./channel"):
-        ch = copy.deepcopy(ch)
-        remove_icons(ch)
-        old_id = ch.get("id")
-        if old_id not in ID_MAP:
-            continue
-        ch.set("id", ID_MAP[old_id])
-        channel_list.append(ch)
-    for prog in xml.xpath("./programme"):
-        prog = copy.deepcopy(prog)
-        remove_icons(prog)
-        old_ch_id = prog.get("channel")
-        if old_ch_id not in ID_MAP:
-            continue
-        prog.set("channel", ID_MAP[old_ch_id])
-        start = prog.get("start")
-        stop = prog.get("stop")
-        st = parse_epg_time(start)
-        et = parse_epg_time(stop)
-        keep = False
-        if et is not None:
-            if et > yesterday_start_bj:
-                keep = True
-        elif st is not None:
-            if st > yesterday_start_bj:
-                keep = True
-        if keep:
-            programme_list.append(prog)
+    process_xml_data(xml, source_tag="tj", is_epg_pw_region=False)
     print("✅ 天津 外部源完成")
 except Exception as err:
     print(f"⚠️ 天津源拉取失败：{err}")
@@ -303,34 +213,7 @@ try:
     raw_str = resp.content.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    for ch in xml.xpath("./channel"):
-        ch = copy.deepcopy(ch)
-        remove_icons(ch)
-        old_id = ch.get("id")
-        if old_id not in ID_MAP:
-            continue
-        ch.set("id", ID_MAP[old_id])
-        channel_list.append(ch)
-    for prog in xml.xpath("./programme"):
-        prog = copy.deepcopy(prog)
-        remove_icons(prog)
-        old_ch_id = prog.get("channel")
-        if old_ch_id not in ID_MAP:
-            continue
-        prog.set("channel", ID_MAP[old_ch_id])
-        start = prog.get("start")
-        stop = prog.get("stop")
-        st = parse_epg_time(start)
-        et = parse_epg_time(stop)
-        keep = False
-        if et is not None:
-            if et > yesterday_start_bj:
-                keep = True
-        elif st is not None:
-            if st > yesterday_start_bj:
-                keep = True
-        if keep:
-            programme_list.append(prog)
+    process_xml_data(xml, source_tag="sh", is_epg_pw_region=False)
     print("✅ 上海 外部源完成")
 except Exception as err:
     print(f"⚠️ 上海源拉取失败：{err}")
@@ -345,38 +228,12 @@ try:
     raw_str = raw_gz.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    for ch in xml.xpath("./channel"):
-        ch = copy.deepcopy(ch)
-        remove_icons(ch)
-        old_id = ch.get("id")
-        if old_id not in ID_MAP:
-            continue
-        ch.set("id", ID_MAP[old_id])
-        channel_list.append(ch)
-    for prog in xml.xpath("./programme"):
-        prog = copy.deepcopy(prog)
-        remove_icons(prog)
-        old_ch_id = prog.get("channel")
-        if old_ch_id not in ID_MAP:
-            continue
-        prog.set("channel", ID_MAP[old_ch_id])
-        start = prog.get("start")
-        stop = prog.get("stop")
-        st = parse_epg_time(start)
-        et = parse_epg_time(stop)
-        keep = False
-        if et is not None:
-            if et > yesterday_start_bj:
-                keep = True
-        elif st is not None:
-            if st > yesterday_start_bj:
-                keep = True
-        if keep:
-            programme_list.append(prog)
+    process_xml_data(xml, source_tag="bj", is_epg_pw_region=False)
     print("✅ 北京 外部源完成")
 except Exception as err:
     print(f"⚠️ 北京源拉取失败：{err}")
 # ==========新增结束==========
+
 
 for ch in channel_list:
     tv_root.append(ch)
