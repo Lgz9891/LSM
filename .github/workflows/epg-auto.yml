@@ -45,7 +45,17 @@ jobs:
           git add MS/epg.xml.gz
           if ! git diff --cached --quiet; then
             git commit -m "chore: update epg [skip ci]"
-            git push origin HEAD:main
+
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "远端有冲突，本次跳过推送，下一轮重新生成"
+              exit 0
+            fi
+
+            git push origin HEAD:main || {
+              echo "推送没成功，下一轮重试"
+              exit 0
+            }
           else
             echo "epg.xml.gz 内容没有变化，跳过提交"
           fi
