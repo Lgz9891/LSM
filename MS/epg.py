@@ -24,6 +24,10 @@ def parse_epg_time(s):
     dt_str = m.group(1)
     return datetime.strptime(dt_str, "%Y%m%d%H%M%S").replace(tzinfo=timezone(timedelta(hours=8)))
 
+def format_epg_dt(dt):
+    """仅epg.pw使用，输出带 +0800 的xmltv时间字符串"""
+    return dt.strftime("%Y%m%d%H%M%S") + " +0800"
+
 REGIONS = ["CN", "HK", "TW", "JP", "MY", "VN", "US", "SG"]
 EXTERN_JP_GZ_URL = "https://svenouu.github.io/jp-epg/epg-merged.xml.gz"
 OUTPUT_GZ = "epg.xml.gz"
@@ -81,13 +85,9 @@ def apply_ban(xml, source_tag):
     print(f"ℹ️ {source_tag} 已屏蔽原始ID：{ban_ids}")
 
 
-def process_xml_data(xml, source_tag):
+def process_xml_data(xml, source_tag, fix_tz=False):
     """
-    规则：
-    1. 先执行 ban_list 屏蔽
-    2. 先查 TAG|原始ID
-    3. 没写 TAG|ID，再查纯原始ID
-    4. 两个都没有就不提取
+    fix_tz=True：仅epg.pw源，重写start/stop加上 +0800
     """
     apply_ban(xml, source_tag)
 
@@ -129,6 +129,13 @@ def process_xml_data(xml, source_tag):
         st = parse_epg_time(start)
         et = parse_epg_time(stop)
 
+        # 只有epg.pw源才补时区后缀
+        if fix_tz:
+            if st is not None:
+                prog.set("start", format_epg_dt(st))
+            if et is not None:
+                prog.set("stop", format_epg_dt(et))
+
         keep = False
         if et is not None:
             if et > yesterday_start_bj:
@@ -154,7 +161,7 @@ for region in REGIONS:
         clean_str = clean_xml_illegal_chars(raw_str)
         xml = etree.fromstring(clean_str.encode("utf-8"))
 
-        process_xml_data(xml, region)
+        process_xml_data(xml, region, fix_tz=True)
         print(f"✅ epg.pw {region} 完成")
     except Exception as err:
         print(f"❌ epg.pw {region} 失败：{err}")
