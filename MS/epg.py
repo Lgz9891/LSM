@@ -261,6 +261,19 @@ try:
 except Exception as err:
     print(f"⚠️ 北京源拉取失败：{err}")
 
+try:
+    url_sde = "https://github.com/sggc/SD-EPG/raw/main/EPG/sggc-desc.xml.gz"
+    print(f"\n拉取外部源：{url_sde}")
+    resp = requests.get(url_sde, headers=headers, timeout=90)
+    resp.raise_for_status()
+    raw_gz = gzip.decompress(resp.content)
+    raw_str = raw_gz.decode("utf-8", errors="replace")
+    clean_str = clean_xml_illegal_chars(raw_str)
+    xml = etree.fromstring(clean_str.encode("utf-8"))
+    process_xml_data(xml, "SDE")
+    print("✅ SDE 完成")
+except Exception as err:
+    print(f"⚠️ SDE 源拉取失败：{err}")
 
 for ch in channel_list:
     tv_root.append(ch)
