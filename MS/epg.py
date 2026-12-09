@@ -9,13 +9,31 @@ import requests
 from lxml import etree
 from datetime import datetime, timezone, timedelta
 
+
 def clean_xml_illegal_chars(raw_text):
     illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
     return illegal_re.sub('', raw_text)
 
+
 def remove_icons(element):
     for icon in element.xpath(".//icon"):
         icon.getparent().remove(icon)
+
+
+def convert_any_tz_to_bj(time_str):
+    """JPE专用：解析带时区的xmltv时间，转为北京时间14位字符串，失败返回None"""
+    if not time_str:
+        return None
+    m = re.match(r"(\d{14})\s*([+-]\d{4})", time_str)
+    if not m:
+        return None
+    try:
+        dt = datetime.strptime(m.group(1)+m.group(2), "%Y%m%d%H%M%S%z")
+        bj_dt = dt.astimezone(timezone(timedelta(hours=8)))
+        return bj_dt.strftime("%Y%m%d%H%M%S")
+    except Exception:
+        return None
+
 
 def parse_epg_time(s):
     """仅用于过滤时间，不要拿返回的dt做输出！！只判断大于昨天"""
@@ -26,6 +44,7 @@ def parse_epg_time(s):
         return None
     dt_str = m.group(1)
     return datetime.strptime(dt_str, "%Y%m%d%H%M%S").replace(tzinfo=timezone(timedelta(hours=8)))
+
 
 REGIONS = ["CN", "HK", "TW", "JP", "MY", "VN", "US", "SG"]
 EXTERN_JP_GZ_URL = "https://svenouu.github.io/jp-epg/epg-merged.xml.gz"
@@ -50,7 +69,6 @@ except Exception as e:
     BAN_LIST = {}
 
 tv_root = etree.Element("tv")
-
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -80,7 +98,7 @@ def apply_ban(xml, source_tag):
     print(f"ℹ️ {source_tag} 已屏蔽原始ID：{ban_ids}")
 
 
-def process_xml_data(xml, source_tag, fix_tz=False):
+def process_xml_data(xml, source_tag, fix_tz=False, real_convert_tz=False):
     apply_ban(xml, source_tag)
     # channel
     for ch in xml.xpath("./channel"):
@@ -96,7 +114,6 @@ def process_xml_data(xml, source_tag, fix_tz=False):
             continue
         ch.set("id", final_id)
         channel_list.append(ch)
-
     # programme
     for prog in xml.xpath("./programme"):
         prog = copy.deepcopy(prog)
@@ -113,10 +130,11 @@ def process_xml_data(xml, source_tag, fix_tz=False):
 
         start_raw = prog.get("start")
         stop_raw = prog.get("stop")
+
         st = parse_epg_time(start_raw)
         et = parse_epg_time(stop_raw)
 
-        # fix_tz=True仅epg.pw源：提取前14位，手动拼接 +0800，**不用datetime strftime输出**，规避lxml转UTC
+        # 1. epg.pw模式：只截取14位拼接+0800（不做真实时区运算）
         if fix_tz:
             m_s = re.match(r"(\d{14})", start_raw)
             m_e = re.match(r"(\d{14})", stop_raw)
@@ -124,6 +142,15 @@ def process_xml_data(xml, source_tag, fix_tz=False):
                 prog.set("start", f"{m_s.group(1)} +0800")
             if m_e:
                 prog.set("stop", f"{m_e.group(1)} +0800")
+
+        # 2. JPE模式：真实解析原始时区转北京时间+0800
+        if real_convert_tz:
+            bj_start = convert_any_tz_to_bj(start_raw)
+            bj_stop = convert_any_tz_to_bj(stop_raw)
+            if bj_start:
+                prog.set("start", f"{bj_start} +0800")
+            if bj_stop:
+                prog.set("stop", f"{bj_stop} +0800")
 
         keep = False
         if et is not None:
@@ -136,7 +163,7 @@ def process_xml_data(xml, source_tag, fix_tz=False):
             programme_list.append(prog)
 
 
-# ========== epg.pw fix_tz=True，手动拼接 +0800 ==========
+# ========== epg.pw 全部地区 fix_tz=True ==========
 for region in REGIONS:
     url = f"https://epg.pw/xmltv/epg_{region}.xml.gz"
     try:
@@ -152,8 +179,7 @@ for region in REGIONS:
     except Exception as err:
         print(f"❌ epg.pw {region} 失败：{err}")
 
-
-# ========== 外部源 fix_tz默认False，完全保留原始start/stop，不做任何修改 ==========
+# ========== 外部日本源 JPE：开启真实时区转换 real_convert_tz=True ==========
 try:
     print(f"\n拉取外部源：{EXTERN_JP_GZ_URL}")
     resp = requests.get(EXTERN_JP_GZ_URL, headers=headers, timeout=90)
@@ -162,11 +188,12 @@ try:
     raw_str = raw_gz.decode("utf-8", errors="replace")
     clean_str = clean_xml_illegal_chars(raw_str)
     xml = etree.fromstring(clean_str.encode("utf-8"))
-    process_xml_data(xml, "JPE")
+    process_xml_data(xml, "JPE", real_convert_tz=True)
     print("✅ 外部日本 EPG 完成")
 except Exception as err:
     print(f"⚠️ 外部日本源拉取失败：{err}")
 
+# ========== HB / KK / TJ / SH / BJ 全部默认参数，不做任何时区修改 ==========
 try:
     url_hei = "http://epg.mb6.top/heiptv.xml"
     print(f"\n拉取外部源：{url_hei}")
