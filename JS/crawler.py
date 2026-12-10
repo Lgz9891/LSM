@@ -6,6 +6,7 @@ import requests
 from bs4 import BeautifulSoup
 import re
 import gzip
+import json
 from datetime import datetime, timedelta
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
@@ -13,8 +14,9 @@ import time
 
 
 class TvmaoEPG:
-    def __init__(self, province_list, output_dir="."):
-        self.province_list = province_list
+    def __init__(self, json_path, output_dir="."):
+        with open(json_path, "r", encoding="utf-8") as f:
+            self.province_list = json.load(f)
         self.output_dir = output_dir
         self.base_url = "https://www.tvmao.com/program/duration"
         self.session = requests.Session()
@@ -117,7 +119,6 @@ class TvmaoEPG:
             pid, pname = p["id"], p["name"]
             print(f"\n====抓取 {pname} {pid}====")
             base_w, base_day = self.detect_w(pid)
-            # 昨天、今天、明天、后天
             for off in [-1, 0, 1, 2]:
                 w, d = self.get_w_date(base_w, base_day, off)
                 print(f"-- {d.strftime('%Y-%m-%d')} w{w}")
@@ -130,7 +131,6 @@ class TvmaoEPG:
                     else:
                         print(f"h{h:02d} fail")
                     time.sleep(0.3)
-        # 节目去重
         seen = set()
         newp = []
         for item in self.programs:
@@ -141,49 +141,39 @@ class TvmaoEPG:
         self.programs = newp
         print(f"\n汇总：频道 {len(self.channels)}，节目 {len(self.programs)}")
 
-    def save_xmlgz(self):
+    def save_gz_only(self):
         if not self.channels:
-            print("无频道数据")
+            print("无频道数据，跳过保存")
             return
         os.makedirs(self.output_dir, exist_ok=True)
         root = ET.Element("tv")
         for cid, cname in sorted(self.channels.items()):
             ch = ET.SubElement(root, "channel", {"id": cid})
-            ET.SubElement(ch, "display-name", {"lang": "zh"}).text = cname
-        self.programs.sort(key=lambda x: (x["cid"], x["start"]))
+            ET.SubElement(ch, "display-name").text = cname
         for prg in self.programs:
-            if not prg["title"]:
-                continue
             programme = ET.SubElement(root, "programme", {
                 "channel": prg["cid"],
-                "start": prg["start"].strftime("%Y%m%d%H%M%S") + " +0800",
-                "stop": prg["stop"].strftime("%Y%m%d%H%M%S") + " +0800"
+                "start": prg["start"].strftime("%Y%m%d%H%M%S +0800"),
+                "stop": prg["stop"].strftime("%Y%m%d%H%M%S +0800")
             })
-            ET.SubElement(programme, "title", {"lang": "zh"}).text = prg["title"]
+            ET.SubElement(programme, "title").text = prg["title"]
 
-        xml_str = ET.tostring(root, encoding='unicode')
+        xml_str = ET.tostring(root, encoding="utf-8", xml_declaration=True).decode("utf-8")
         dom = minidom.parseString(xml_str)
-        pretty_xml = dom.toprettyxml(indent='  ', encoding='utf-8')
-        lines = [line for line in pretty_xml.decode('utf-8').split('\n') if line.strip()]
-        pretty_xml = "\n".join(lines)
+        pretty_xml = dom.toprettyxml(indent="  ", encoding="utf-8").decode("utf-8")
+        pretty_xml = "\n".join(line for line in pretty_xml.splitlines() if line.strip())
 
-        xml_path = os.path.join(self.output_dir, "tvmao.xml")
-        with open(xml_path, "w", encoding="utf-8") as f:
-            f.write(pretty_xml)
         gz_path = os.path.join(self.output_dir, "tvmao.xml.gz")
         with gzip.open(gz_path, "wt", encoding="utf-8") as f:
             f.write(pretty_xml)
-        print(f"\n输出完成：\n{xml_path}\n{gz_path}")
+        print(f"\n输出完成：{gz_path}")
 
 
 def main():
-    province_list = [
-        {"id": "320000", "name": "江苏"}
-    ]
-    # 输出到 JS 文件夹
-    crawler = TvmaoEPG(province_list, output_dir="JS")
+    # 读取同目录下的省份配置
+    crawler = TvmaoEPG(json_path="JS/province.json", output_dir="JS")
     crawler.crawl()
-    crawler.save_xmlgz()
+    crawler.save_gz_only()
 
 
 if __name__ == '__main__':
