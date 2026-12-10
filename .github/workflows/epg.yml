@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: 设置东八区时区
         run: sudo timedatectl set-timezone Asia/Shanghai
@@ -17,8 +19,16 @@ jobs:
       - name: 执行抓取
         run: python JS/crawler.py
 
-      - name: 下载产物
+      - name: 上传产物
         uses: actions/upload-artifact@v4
         with:
           name: epg-gz
           path: JS/tvmao.xml.gz
+
+      - name: 提交回仓库
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add JS/tvmao.xml.gz
+          git commit -m "更新EPG" || echo "无改动，跳过"
+          git push
