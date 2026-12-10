@@ -14,55 +14,30 @@ import time
 
 
 class TvmaoEPG:
-    def __init__(self, json_path, output_dir="."):
-        with open(json_path, "r", encoding="utf-8") as f:
-            self.province_list = json.load(f)
+    def __init__(self, map_path, output_dir="."):
+        self.map_path = map_path
         self.output_dir = output_dir
-        self.base_url = "https://www.tvmao.com/program/duration"
+        self.base_domain = "https://www.tvmao.com"
         self.session = requests.Session()
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
             'Referer': 'https://www.tvmao.com/',
         })
-        self.hour_blocks = list(range(0, 24, 2))
+        self.id_map = {}
         self.channels = {}
         self.programs = []
+        self.load_mapping()
 
-    def detect_w(self, pid):
-        url = f"{self.base_url}/{pid}"
-        try:
-            resp = self.session.get(url, timeout=30, allow_redirects=True)
-            resp.raise_for_status()
-            m = re.search(r'w(\d)-h(\d+)', resp.url)
-            if m:
-                w = int(m.group(1))
-                today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-                return w, today
-            soup = BeautifulSoup(resp.text, "lxml")
-            link = soup.find("a", href=re.compile(r'w\d-h\d+'))
-            if link:
-                m = re.search(r'w(\d)', link["href"])
-                if m:
-                    w = int(m.group(1))
-                    today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-                    return w, today
-        except Exception:
-            pass
-        today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-        w = today.weekday() + 1
-        return w, today
+    def load_mapping(self):
+        if os.path.exists(self.map_path):
+            with open(self.map_path, "r", encoding="utf-8") as f:
+                self.id_map = json.load(f)
+            print(f"加载映射，一共 {len(self.id_map)} 个频道")
+        else:
+            raise FileNotFoundError("找不到 JS/allow.json")
 
-    def get_w_date(self, base_w, base_date, offset):
-        w = base_w + offset
-        day = base_date + timedelta(days=offset)
-        if w < 1:
-            w += 7
-        elif w > 7:
-            w -= 7
-        return w, day
-
-    def fetch(self, pid, w, h):
-        url = f"{self.base_url}/{pid}/w{w}-h{h}.html"
+    def fetch(self, path_w):
+        url = f"{self.base_domain}/{path_w}.html"
         for i in range(3):
             try:
                 if i > 0:
@@ -75,62 +50,51 @@ class TvmaoEPG:
                 continue
         return None
 
-    def parse(self, html, target_date):
-        soup = BeautifulSoup(html, "lxml")
-        for table in soup.find_all("table", class_="timetable"):
-            for row in table.find_all("tr"):
-                tdchn = row.find("td", class_="tdchn")
-                if not tdchn:
+    def parse_one(self, path_key, new_tvgid):
+        ch_name = None
+        # w1 ~ w7
+        for w in range(1, 8):
+            path_w = f"{path_key}-w{w}"
+            html = self.fetch(path_w)
+            if not html:
+                continue
+            soup = BeautifulSoup(html, "lxml")
+            # 提取频道名称，只取一次
+            if ch_name is None:
+                h1 = soup.select_one("h1")
+                if h1:
+                    ch_name = h1.get_text(strip=True)
+                    self.channels[new_tvgid] = ch_name
+            # 节目行
+            rows = soup.select(".row.pd.clear")
+            for row in rows:
+                time_div = row.select_one(".time")
+                title_div = row.select_one(".title")
+                if not time_div or not title_div:
                     continue
-                a = tdchn.find("a", class_="black_link")
-                if not a:
+                t_str = time_div.get_text(strip=True)
+                p_name = title_div.get_text(strip=True)
+                tm = re.match(r'(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})', t_str)
+                if not tm:
                     continue
-                href = a.get("href", "")
-                cname = a.get_text(strip=True)
-                m = re.search(r'/program[^/]*/([^-]+)-w\d+\.html', href)
-                cid = m.group(1) if m else cname
-                if cid not in self.channels:
-                    self.channels[cid] = cname
-
-                for tdpro in row.find_all("td", class_="tdpro"):
-                    title_div = tdpro.find("div", class_="font14")
-                    if not title_div:
-                        continue
-                    title_a = title_div.find("a")
-                    if title_a:
-                        title = title_a.get("title", "").strip() or title_a.get_text(strip=True)
-                    else:
-                        title = title_div.get_text(strip=True)
-                    time_div = tdpro.find("div", class_="font13")
-                    if not time_div:
-                        continue
-                    tm = re.match(r'(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})', time_div.get_text(strip=True))
-                    if not tm:
-                        continue
-                    sh, sm, eh, em = map(int, tm.groups())
-                    st = target_date.replace(hour=sh, minute=sm, second=0, microsecond=0)
-                    et = target_date.replace(hour=eh, minute=em, second=0, microsecond=0)
-                    if et < st:
-                        et += timedelta(days=1)
-                    self.programs.append({"cid": cid, "title": title, "start": st, "stop": et})
+                sh, sm, eh, em = map(int, tm.groups())
+                # 先拿到这个星期对应的基准日期
+                today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+                base_w = today.weekday() + 1
+                offset = w - base_w
+                target_day = today + timedelta(days=offset)
+                st = target_day.replace(hour=sh, minute=sm, second=0, microsecond=0)
+                et = target_day.replace(hour=eh, minute=em, second=0, microsecond=0)
+                if et < st:
+                    et += timedelta(days=1)
+                self.programs.append({"cid": new_tvgid, "title": p_name, "start": st, "stop": et})
+            time.sleep(0.3)
 
     def crawl(self):
-        for p in self.province_list:
-            pid, pname = p["id"], p["name"]
-            print(f"\n====抓取 {pname} {pid}====")
-            base_w, base_day = self.detect_w(pid)
-            for off in [-1, 0, 1, 2]:
-                w, d = self.get_w_date(base_w, base_day, off)
-                print(f"-- {d.strftime('%Y-%m-%d')} w{w}")
-                for h in self.hour_blocks:
-                    html = self.fetch(pid, w, h)
-                    if html:
-                        bef = len(self.programs)
-                        self.parse(html, d)
-                        print(f"h{h:02d} +{len(self.programs)-bef}")
-                    else:
-                        print(f"h{h:02d} fail")
-                    time.sleep(0.3)
+        for path_key, new_id in self.id_map.items():
+            print(f"\n====抓取 {path_key} -> {new_id}====")
+            self.parse_one(path_key, new_id)
+        # 节目去重，和原来逻辑保持一致
         seen = set()
         newp = []
         for item in self.programs:
@@ -146,42 +110,12 @@ class TvmaoEPG:
             print("无频道数据，跳过保存")
             return
 
-        map_path = os.path.join(self.output_dir, "allow.json")
-        id_map = {}
-        if os.path.exists(map_path):
-            with open(map_path, "r", encoding="utf-8") as f:
-                id_map = json.load(f)
-            print("加载 allow.json，仅保留并映射列表内ID")
-        else:
-            print("allow.json 不存在，全部保留，ID不变")
-
-        filtered_channels = {}
-        keep_cids = set()
-        for cid, cname in self.channels.items():
-            if id_map:
-                if cid in id_map:
-                    filtered_channels[id_map[cid]] = cname
-                    keep_cids.add(cid)
-            else:
-                filtered_channels[cid] = cname
-                keep_cids.add(cid)
-
-        filtered_progs = []
-        for p in self.programs:
-            if p["cid"] in keep_cids:
-                new_cid = id_map[p["cid"]] if id_map else p["cid"]
-                filtered_progs.append({**p, "cid": new_cid})
-
-        if not filtered_channels:
-            print("过滤后无频道，跳过保存")
-            return
-
         os.makedirs(self.output_dir, exist_ok=True)
         root = ET.Element("tv")
-        for cid, cname in sorted(filtered_channels.items()):
+        for cid, cname in sorted(self.channels.items()):
             ch = ET.SubElement(root, "channel", {"id": cid})
             ET.SubElement(ch, "display-name").text = cname
-        for prg in filtered_progs:
+        for prg in self.programs:
             programme = ET.SubElement(root, "programme", {
                 "channel": prg["cid"],
                 "start": prg["start"].strftime("%Y%m%d%H%M%S +0800"),
@@ -197,12 +131,12 @@ class TvmaoEPG:
         gz_path = os.path.join(self.output_dir, "tvmao.xml.gz")
         with gzip.open(gz_path, "wt", encoding="utf-8") as f:
             f.write(pretty_xml)
-        print(f"\n完成：频道 {len(filtered_channels)}，节目 {len(filtered_progs)}")
+        print(f"\n完成：频道 {len(self.channels)}，节目 {len(self.programs)}")
         print(f"输出完成：{gz_path}")
 
 
 def main():
-    crawler = TvmaoEPG(json_path="JS/province.json", output_dir="JS")
+    crawler = TvmaoEPG(map_path="JS/allow.json", output_dir="JS")
     crawler.crawl()
     crawler.save_gz_only()
 
