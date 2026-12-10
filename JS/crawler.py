@@ -117,7 +117,7 @@ class TvmaoEPG:
             pid, pname = p["id"], p["name"]
             print(f"\n====抓取 {pname} {pid}====")
             base_w, base_day = self.detect_w(pid)
-            # -1昨天，0今天，1明天，2后天
+            # 昨天、今天、明天、后天
             for off in [-1, 0, 1, 2]:
                 w, d = self.get_w_date(base_w, base_day, off)
                 print(f"-- {d.strftime('%Y-%m-%d')} w{w}")
@@ -130,7 +130,7 @@ class TvmaoEPG:
                     else:
                         print(f"h{h:02d} fail")
                     time.sleep(0.3)
-        # 去重
+        # 节目去重
         seen = set()
         newp = []
         for item in self.programs:
@@ -173,14 +173,15 @@ class TvmaoEPG:
         gz_path = os.path.join(self.output_dir, "tvmao.xml.gz")
         with gzip.open(gz_path, "wt", encoding="utf-8") as f:
             f.write(pretty_xml)
-        print(f"\n输出：\n{xml_path}\n{gz_path}")
+        print(f"\n输出完成：\n{xml_path}\n{gz_path}")
 
 
 def main():
     province_list = [
         {"id": "320000", "name": "江苏"}
     ]
-    crawler = TvmaoEPG(province_list, output_dir=".")
+    # 输出到 JS 文件夹
+    crawler = TvmaoEPG(province_list, output_dir="JS")
     crawler.crawl()
     crawler.save_xmlgz()
 
