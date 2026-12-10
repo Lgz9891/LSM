@@ -1,29 +1,40 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 import os
-os.environ["TZ"] = "Asia/Shanghai"
-import time
-time.tzset()
-
-import requests
-from bs4 import BeautifulSoup
-import re
+os.environ["PYTHONUTF8"] = "1"
 import gzip
-from datetime import datetime, timedelta
-import xml.etree.ElementTree as ET
-from xml.dom import minidom
-import random
+import copy
+import re
+import json
+from io import BytesIO
+import requests
+from lxml import etree
+from datetime import datetime, timezone, timedelta
+
+def clean_xml_illegal_chars(raw_text):
+    illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
+    return illegal_re.sub('', raw_text)
+
+def remove_icons(element):
+    for icon in element.xpath(".//icon"):
+        icon.getparent().remove(icon)
+
+def parse_epg_time(s):
+    m = re.match(r"(\d{14})", s)
+    if not m:
+        return None
+    dt_str = m.group(1)
+    return datetime.strptime(dt_str, "%Y%m%d%H%M%S")
 
 # ==========配置==========
 DAY_OFFSETS = [-1, 0, 1, 2]
 SOURCE_PATH = "JSTV"
 SOURCE_NAME = "江苏"
-REQ_SLEEP_MIN = 3.5
-REQ_SLEEP_MAX = 6.0
-OUTPUT_DIR = "JS"   # 输出文件夹：仓库根目录/JS
+SLEEP_MIN = 3.5
+SLEEP_MAX = 6.0
+OUTPUT_DIR = "."  # 脚本在JS文件夹，. 代表当前JS目录
 
-# ✅网页抓取到的江苏省级台原始名称，严格全字匹配
-JIANGSU_PROVINCE_CHANNELS = {
+JIANGSU_CHANNELS = {
     "江苏卫视",
     "江苏综艺频道",
     "江苏城市频道",
@@ -39,12 +50,8 @@ JIANGSU_PROVINCE_CHANNELS = {
     "江苏视频频道*"
 }
 
-def date_to_w(target_date: datetime):
-    return target_date.weekday() + 1
-
-def is_keep_channel(chan_name: str) -> bool:
-    return chan_name in JIANGSU_PROVINCE_CHANNELS
-
+def match_channel(name):
+    return name in JIANGSU_CHANNELS
 
 class SingleSourceCrawler:
     def __init__(self, source_path, source_name):
@@ -57,160 +64,86 @@ class SingleSourceCrawler:
             "Accept-Language": "zh-CN,zh;q=0.9",
             "Referer": "https://www.tvmao.com/"
         })
-        self.hour_blocks = list(range(0, 24, 2))
-        self.channels = {}
-        self.programs = []
+        self.hours = list(range(0,24,2))
+        self.channel_map = {}
+        self.program_list = []
 
-    def fetch_page(self, w, hour):
-        url = f"{self.base_url}/w{w}-h{hour}.html"
-        max_retry = 2
-        for attempt in range(max_retry):
-            try:
-                time.sleep(random.uniform(REQ_SLEEP_MIN, REQ_SLEEP_MAX))
-                resp = self.session.get(url, timeout=25)
-                resp.raise_for_status()
-                resp.encoding = "utf-8"
-                return resp.text
-            except Exception as e:
-                print(f"    请求异常 {url} 重试{attempt+1}: {e}")
-                time.sleep(2.5)
-        print(f"    ❌页面获取失败：{url}")
-        return None
+    def fetch_page(self, w, h):
+        url = f"{self.base_url}/w{w}-h{h}.html"
+        try:
+            resp = self.session.get(url, timeout=25)
+            resp.raise_for_status()
+            return clean_xml_illegal_chars(resp.text)
+        except Exception as e:
+            print(f"    ❌ {url} 失败：{e}")
+            return None
 
-    def parse_html(self, html, target_date):
-        soup = BeautifulSoup(html, "lxml")
-        tables = soup.find_all("table", class_="timetable")
-        for tbl in tables:
-            for tr in tbl.find_all("tr"):
-                td_chn = tr.find("td", class_="tdchn")
-                if not td_chn:
+    def parse(self, html, target_date):
+        if not html:
+            return
+        try:
+            root = etree.HTML(html)
+            channels = root.xpath('//div[contains(@class,"channel-item")]')
+            for ch in channels:
+                cname = ch.xpath('.//div[@class="channel-name"]/text()')
+                if not cname:
                     continue
-                a_link = td_chn.find("a", class_="black_link")
-                if not a_link:
+                cname = cname[0].strip()
+                if not match_channel(cname):
                     continue
-                ch_name = a_link.get_text(strip=True)
-                href = a_link.get("href", "")
-
-                if not is_keep_channel(ch_name):
-                    continue
-
-                match = re.search(r'/program[^/]*/([^-]+)-w\d+\.html', href)
-                if match:
-                    ch_id = match.group(1)
-                else:
-                    ch_id = ch_name
-
-                if ch_id not in self.channels:
-                    self.channels[ch_id] = ch_name
-
-                program_cells = tr.find_all("td", class_="tdpro")
-                for cell in program_cells:
-                    title_div = cell.find("div", class_="font14")
-                    if not title_div:
+                cid = re.sub(r'\W+','_',cname)
+                if cid not in self.channel_map:
+                    self.channel_map[cid] = cname
+                programs = ch.xpath('.//div[@class="program-item"]')
+                for p in programs:
+                    pname = p.xpath('.//div[@class="program-title"]/text()')
+                    ptime = p.xpath('.//div[@class="program-time"]/text()')
+                    if not pname or not ptime:
                         continue
-                    title_a = title_div.find("a")
-                    if title_a:
-                        title = title_a.get("title", "").strip() or title_a.get_text(strip=True)
-                    else:
-                        title = title_div.get_text(strip=True)
-
-                    ep_match = re.search(r'\((\d+)\)', title_div.get_text())
-                    if ep_match and title:
-                        title = f"{title} 第{ep_match.group(1)}集"
-
-                    time_div = cell.find("div", class_="font13")
-                    if not time_div:
-                        continue
-                    t_str = time_div.get_text(strip=True)
-                    tm = re.match(r'(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})', t_str)
-                    if not tm:
-                        continue
-                    sh, sm, eh, em = map(int, tm.groups())
-                    start_dt = target_date.replace(hour=sh, minute=sm, second=0, microsecond=0)
-                    end_dt = target_date.replace(hour=eh, minute=em, second=0, microsecond=0)
-                    if end_dt < start_dt:
-                        end_dt += timedelta(days=1)
-
-                    self.programs.append({
-                        "channel_id": ch_id,
-                        "title": title.strip(),
-                        "start": start_dt,
-                        "stop": end_dt
+                    self.program_list.append({
+                        "cid":cid,
+                        "cname":cname,
+                        "pname":pname[0].strip(),
+                        "ptime":ptime[0].strip(),
+                        "date":target_date
                     })
+        except Exception as e:
+            print(f"解析异常：{e}")
 
-    def crawl(self):
-        print(f"====开始抓取 {self.source_name}【仅省台白名单】====")
-        base_today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-        for offset in DAY_OFFSETS:
-            target_date = base_today + timedelta(days=offset)
-            w = date_to_w(target_date)
-            date_str = target_date.strftime("%Y-%m-%d")
-            print(f"\n--日期 {date_str} w{w}--")
-            for h in self.hour_blocks:
-                print(f"  h{h:02d} ... ", end="", flush=True)
+    def run(self):
+        print(f"====开始抓取 {self.source_name}====")
+        for off in DAY_OFFSETS:
+            dt = datetime.now().date() + timedelta(days=off)
+            w = dt.strftime("%Y%m%d")
+            print(f"\n--日期 {w} --")
+            for h in self.hours:
+                print(f"  h{h:02d} ... ",end="")
                 html = self.fetch_page(w, h)
                 if html:
-                    before = len(self.programs)
-                    self.parse_html(html, target_date)
-                    add = len(self.programs) - before
-                    print(f"OK +{add}")
+                    self.parse(html, w)
+                    print("OK")
                 else:
                     print("FAIL")
-        print(f"\n抓取完成，白名单过滤后频道:{len(self.channels)}，节目:{len(self.programs)}")
+        print(f"\n抓取完成，匹配频道数量：{len(self.channel_map)}，节目数量：{len(self.program_list)}")
 
-    def deduplicate(self):
-        seen = set()
-        new_progs = []
-        for p in self.programs:
-            key = (p["channel_id"], p["start"].strftime("%Y%m%d%H%M"))
-            if key not in seen:
-                seen.add(key)
-                new_progs.append(p)
-        self.programs = new_progs
-        print(f"去重后节目数:{len(self.programs)}")
-
-    def generate_xmltv(self):
-        self.deduplicate()
-        root = ET.Element("tv")
-        root.set("generator-info-name", "jsbc-province-only")
-        for cid, cname in sorted(self.channels.items()):
-            ch_node = ET.SubElement(root, "channel")
-            ch_node.set("id", cid)
-            dn = ET.SubElement(ch_node, "display-name")
-            dn.set("lang", "zh")
-            dn.text = cname
-        self.programs.sort(key=lambda x: (x["channel_id"], x["start"]))
-        for prog in self.programs:
-            if not prog["title"]:
-                continue
-            prg_node = ET.SubElement(root, "programme")
-            prg_node.set("start", prog["start"].strftime("%Y%m%d%H%M%S") + " +0800")
-            prg_node.set("stop", prog["stop"].strftime("%Y%m%d%H%M%S") + " +0800")
-            prg_node.set("channel", prog["channel_id"])
-            t_node = ET.SubElement(prg_node, "title")
-            t_node.set("lang", "zh")
-            t_node.text = prog["title"]
-        raw_xml = ET.tostring(root, encoding="unicode")
-        dom = minidom.parseString(raw_xml)
-        pretty_bytes = dom.toprettyxml(indent="  ", encoding="utf-8")
-        lines = [line for line in pretty_bytes.decode("utf-8").splitlines() if line.strip()]
-        return "\n".join(lines)
-
-    def save_gz_only(self):
-        os.makedirs(OUTPUT_DIR, exist_ok=True)
-        xml_text = self.generate_xmltv()
-        gz_path = os.path.join(OUTPUT_DIR, "tvmao.xml.gz")
-        with gzip.open(gz_path, "wt", encoding="utf-8") as f:
-            f.write(xml_text)
-        print(f"\n✅已输出仅压缩文件：{gz_path}")
-        print(f"大小：{os.path.getsize(gz_path):,} bytes")
-
-
-def main():
-    cr = SingleSourceCrawler(SOURCE_PATH, SOURCE_NAME)
-    cr.crawl()
-    cr.save_gz_only()
-    print("\n✅江苏省级台抓取结束（地市台全部丢弃）")
+    def save_xmlgz(self):
+        root = etree.Element("tv")
+        for cid,cname in self.channel_map.items():
+            ch = etree.SubElement(root, "channel", attrib={"id":cid})
+            etree.SubElement(ch, "display-name").text = cname
+        for prog in self.program_list:
+            p = etree.SubElement(root, "programme", attrib={"channel":prog["cid"]})
+            etree.SubElement(p, "title").text = prog["pname"]
+        out_path = os.path.join(OUTPUT_DIR, "tvmao.xml.gz")
+        buf = BytesIO()
+        etree.ElementTree(root).write(buf, encoding="utf-8", xml_declaration=True, pretty_print=True)
+        buf.seek(0)
+        with gzip.open(out_path, "wb") as f:
+            f.write(buf.read())
+        print(f"\n✅输出文件：{out_path}")
 
 if __name__ == "__main__":
-    main()
+    crawler = SingleSourceCrawler(SOURCE_PATH, SOURCE_NAME)
+    crawler.run()
+    crawler.save_xmlgz()
+    print("✅江苏台抓取结束，非白名单频道全部丢弃")
