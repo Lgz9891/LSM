@@ -1,5 +1,4 @@
 {
-  "CCTV-CCTV1": "cctv1.tvm",
-  "CCTV-CCTV2": "cctv2.tvm",
-  "SITV13": "wsjk.tvm"
+  "program_cctv/CCTV-CCTV1": "cctv1.tvm",
+  "program_satellite/AHTV1": "ahws.tvm"
 }
