@@ -146,26 +146,34 @@ class TvmaoEPG:
             print("无频道数据，跳过保存")
             return
 
-        allow_path = os.path.join(self.output_dir, "allow.json")
-        allow_names = set()
-        if os.path.exists(allow_path):
-            with open(allow_path, "r", encoding="utf-8") as f:
-                cfg = json.load(f)
-                allow_names = set(cfg.get("names", []))
+        map_path = os.path.join(self.output_dir, "allow.json")
+        id_map = {}
+        if os.path.exists(map_path):
+            with open(map_path, "r", encoding="utf-8") as f:
+                id_map = json.load(f)
+            print("加载 allow.json，仅保留并映射列表内ID")
         else:
-            print("allow.json 不存在，保留全部频道")
+            print("allow.json 不存在，全部保留，ID不变")
 
-        keep_cids = set()
         filtered_channels = {}
+        keep_cids = set()
         for cid, cname in self.channels.items():
-            if not allow_names or cname in allow_names:
+            if id_map:
+                if cid in id_map:
+                    filtered_channels[id_map[cid]] = cname
+                    keep_cids.add(cid)
+            else:
                 filtered_channels[cid] = cname
                 keep_cids.add(cid)
 
-        filtered_progs = [p for p in self.programs if p["cid"] in keep_cids]
+        filtered_progs = []
+        for p in self.programs:
+            if p["cid"] in keep_cids:
+                new_cid = id_map[p["cid"]] if id_map else p["cid"]
+                filtered_progs.append({**p, "cid": new_cid})
 
         if not filtered_channels:
-            print("白名单过滤后无频道，跳过保存")
+            print("过滤后无频道，跳过保存")
             return
 
         os.makedirs(self.output_dir, exist_ok=True)
@@ -189,7 +197,7 @@ class TvmaoEPG:
         gz_path = os.path.join(self.output_dir, "tvmao.xml.gz")
         with gzip.open(gz_path, "wt", encoding="utf-8") as f:
             f.write(pretty_xml)
-        print(f"\n白名单过滤完成：频道 {len(filtered_channels)}，节目 {len(filtered_progs)}")
+        print(f"\n完成：频道 {len(filtered_channels)}，节目 {len(filtered_progs)}")
         print(f"输出完成：{gz_path}")
 
 
