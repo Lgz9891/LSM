@@ -1,5 +1,5 @@
 {
-  "cctv1": "cctv1.tvm",
-  "cctv2": "cctv2.tvm",
-  "jsws": "jsws.tvm"
+  "CCTV-CCTV1": "cctv1.tvm",
+  "CCTV-CCTV2": "cctv2.tvm",
+  "SITV13": "wsjk.tvm"
 }
