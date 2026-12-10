@@ -1,0 +1,24 @@
+name: 江苏EPG测试
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设置东八区时区
+        run: sudo timedatectl set-timezone Asia/Shanghai
+
+      - name: 安装Python依赖
+        run: python -m pip install requests beautifulsoup4 lxml
+
+      - name: 执行抓取
+        run: python crawler.py
+
+      - name: 下载产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: epg-gz
+          path: JS/tvmao.xml.gz
