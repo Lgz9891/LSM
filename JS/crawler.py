@@ -9,107 +9,113 @@ import requests
 from lxml import etree
 from datetime import datetime, timedelta
 
-def clean_xml_illegal_chars(raw_text):
-    illegal_re = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\u2011]')
-    return illegal_re.sub('', raw_text)
-
-# 配置
-DAY_OFFSETS = [-1, 0, 1, 2]
-AREA_CODE = "320000"  # 江苏地区码
 OUTPUT_DIR = "."
+BASE = "https://www.tvmao.com"
 
-JIANGSU_CHANNELS = {
-    "江苏卫视",
-    "江苏综艺频道",
-    "江苏城市频道",
-    "江苏影视频道",
-    "江苏体育休闲频道",
-    "江苏优漫卡通频道",
-    "江苏新闻频道",
-    "江苏教育频道",
-    "江苏国际频道",
-    "好享购物频道"
+JIANGSU = [
+    {"name": "江苏卫视",          "path": "/program_satellite/JSTV1"},
+    {"name": "江苏综艺频道",      "path": "/program/JSTV-JSTV2"},
+    {"name": "江苏城市频道",      "path": "/program/JSTV-JSTV3"},
+    {"name": "江苏影视频道",      "path": "/program/JSTV-JSTV4"},
+    {"name": "江苏靓妆频道",      "path": "/program_digital/JSTV5"},
+    {"name": "江苏休闲体育频道",  "path": "/program/JSTV-JSTV6"},
+    {"name": "江苏优漫卡通频道",  "path": "/program/JSTV-JSTV7"},
+    {"name": "江苏新闻频道",      "path": "/program/JSTV-JSTV8"},
+    {"name": "江苏教育电视台",    "path": "/program/JSTV-JSTV9"},
+    {"name": "江苏国际频道",      "path": "/program/JSTV-JSTV10"},
+    {"name": "江苏学习频道 *",    "path": "/program/JSTV-JETVZK"},
+    {"name": "好享购物频道",      "path": "/program/JSTV-HXGW"},
+    {"name": "江苏视频频道*",     "path": "/program/JSTV-JSSPPD"},
+]
+
+session = requests.Session()
+session.headers.update({
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+    "Referer": BASE
+})
+
+channel_map = {}
+program_list = []
+
+# w偏移对应日期
+base_day = datetime.now().date()
+w_date_map = {
+    1: base_day - timedelta(days=1),
+    2: base_day,
+    3: base_day + timedelta(days=1),
+    4: base_day + timedelta(days=2),
 }
 
-def match_channel(name):
-    return name.strip() in JIANGSU_CHANNELS
-
-class TVMAOCrawler:
-    def __init__(self):
-        self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
-            "Referer": "https://www.tvmao.com/"
-        })
-        self.channel_map = {}
-        self.programs = []
-
-    def fetch_day(self, date_str):
-        url = f"https://www.tvmao.com/program/duration/{AREA_CODE}/w{date_str}.html"
+for w_offset in [1, 2, 3, 4]:
+    day = w_date_map[w_offset]
+    day_str = day.strftime("%Y%m%d")
+    for ch in JIANGSU:
+        cname = ch["name"]
+        full_url = f"{BASE}{ch['path']}-w{w_offset}.html"
+        print(f"Fetch {cname:16s} | {full_url}")
         try:
-            resp = self.session.get(url, timeout=30)
+            resp = session.get(full_url, timeout=22)
             resp.raise_for_status()
-            return clean_xml_illegal_chars(resp.text)
-        except Exception as e:
-            print(f"❌ {url} 失败: {e}")
-            return None
-
-    def parse_page(self, html):
-        if not html:
-            return
-        root = etree.HTML(html)
-        blocks = root.xpath('//div[contains(@class,"program-group")]')
-        for blk in blocks:
-            cname_el = blk.xpath('.//div[@class="title"]/text()')
-            if not cname_el:
-                continue
-            cname = cname_el[0].strip()
-            if not match_channel(cname):
-                continue
+            html = resp.text
+            root = etree.HTML(html)
             cid = re.sub(r'\W+', '_', cname)
-            if cid not in self.channel_map:
-                self.channel_map[cid] = cname
-            items = blk.xpath('.//div[@class="program-item"]')
-            for it in items:
-                time_text = it.xpath('.//div[@class="time"]/text()')
-                title_text = it.xpath('.//div[@class="name"]/text()')
-                if not time_text or not title_text:
+            channel_map[cid] = cname
+
+            day_progs = []
+            time_nodes = root.xpath('//div[contains(text(),":") and string-length()=5]')
+            for t_node in time_nodes:
+                time_text = t_node.text.strip()
+                m = re.match(r'(\d{2}):(\d{2})', time_text)
+                if not m:
                     continue
-                self.programs.append({
+                hh, mm = int(m.group(1)), int(m.group(2))
+                title_node = t_node.xpath('./following-sibling::div[1]')
+                if not title_node:
+                    continue
+                title_text = title_node[0].xpath('string(.)').strip()
+                if not title_text:
+                    continue
+                dt = datetime(year=day.year, month=day.month, day=day.day, hour=hh, minute=mm)
+                day_progs.append({"dt": dt, "title": title_text})
+
+            # 按时间排序 + 填充stop
+            day_progs.sort(key=lambda x: x["dt"])
+            for idx, item in enumerate(day_progs):
+                start_dt = item["dt"]
+                if idx + 1 < len(day_progs):
+                    stop_dt = day_progs[idx + 1]["dt"]
+                else:
+                    # 最后一条兜底 +60分钟
+                    stop_dt = start_dt + timedelta(minutes=60)
+                program_list.append({
                     "cid": cid,
-                    "title": title_text[0].strip(),
-                    "time": time_text[0].strip()
+                    "start": start_dt.strftime("%Y%m%d%H%M%S"),
+                    "stop": stop_dt.strftime("%Y%m%d%H%M%S"),
+                    "title": item["title"]
                 })
+        except Exception as e:
+            print(f"❌ {cname} 失败：{str(e)[:120]}")
 
-    def run(self):
-        print("==== 开始抓取江苏电视猫 EPG ====")
-        for off in DAY_OFFSETS:
-            d = datetime.now().date() + timedelta(days=off)
-            ds = d.strftime("%Y%m%d")
-            print(f"\n日期：{ds}")
-            html = self.fetch_day(ds)
-            if html:
-                self.parse_page(html)
-                print(f"OK，当前频道计数：{len(self.channel_map)}")
-        print(f"\n汇总：匹配频道 {len(self.channel_map)}，节目 {len(self.programs)}")
+print(f"\n====统计结果====\n频道数：{len(channel_map)}，节目总数：{len(program_list)}")
 
-    def save_xmlgz(self):
-        root = etree.Element("tv")
-        for cid, cname in self.channel_map.items():
-            ch = etree.SubElement(root, "channel", {"id": cid})
-            etree.SubElement(ch, "display-name").text = cname
-        for p in self.programs:
-            prog = etree.SubElement(root, "programme", {"channel": p["cid"]})
-            etree.SubElement(prog, "title").text = p["title"]
-        out = os.path.join(OUTPUT_DIR, "tvmao.xml.gz")
-        buf = BytesIO()
-        etree.ElementTree(root).write(buf, encoding="utf-8", xml_declaration=True, pretty_print=True)
-        buf.seek(0)
-        with gzip.open(out, "wb") as f:
-            f.write(buf.read())
-        print(f"\n✅ 输出：{out}")
+tv_root = etree.Element("tv")
+for cid, cname in channel_map.items():
+    ch_node = etree.SubElement(tv_root, "channel", {"id": cid})
+    etree.SubElement(ch_node, "display-name").text = cname
 
-if __name__ == "__main__":
-    cr = TVMAOCrawler()
-    cr.run()
-    cr.save_xmlgz()
+for p in program_list:
+    prog_node = etree.SubElement(tv_root, "programme", {
+        "channel": p["cid"],
+        "start": p["start"] + " +0800",
+        "stop": p["stop"] + " +0800"
+    })
+    etree.SubElement(prog_node, "title").text = p["title"]
+
+out_gz = os.path.join(OUTPUT_DIR, "tvmao.xml.gz")
+buf = BytesIO()
+etree.ElementTree(tv_root).write(buf, encoding="utf-8", xml_declaration=True, pretty_print=True)
+buf.seek(0)
+with gzip.open(out_gz, "wb") as f:
+    f.write(buf.read())
+
+print(f"\n✅输出文件：{out_gz}")
