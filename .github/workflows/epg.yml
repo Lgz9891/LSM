@@ -15,7 +15,7 @@ jobs:
         run: python -m pip install requests beautifulsoup4 lxml
 
       - name: 执行抓取
-        run: python crawler.py
+        run: python JS/crawler.py
 
       - name: 下载产物
         uses: actions/upload-artifact@v4
