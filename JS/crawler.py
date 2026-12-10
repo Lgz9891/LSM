@@ -154,12 +154,12 @@ class TvmaoEPG:
         for prg in self.programs:
             if not prg["title"]:
                 continue
-            ET.SubElement(root, "programme", {
+            programme = ET.SubElement(root, "programme", {
                 "channel": prg["cid"],
                 "start": prg["start"].strftime("%Y%m%d%H%M%S") + " +0800",
                 "stop": prg["stop"].strftime("%Y%m%d%H%M%S") + " +0800"
-            }).append(ET.SubElement(ET.Element("title"), {"lang": "zh"}))
-            root[-1][0].text = prg["title"]
+            })
+            ET.SubElement(programme, "title", {"lang": "zh"}).text = prg["title"]
 
         xml_str = ET.tostring(root, encoding='unicode')
         dom = minidom.parseString(xml_str)
@@ -177,7 +177,6 @@ class TvmaoEPG:
 
 
 def main():
-    # 直接写省份在这里，不需要json
     province_list = [
         {"id": "320000", "name": "江苏"}
     ]
