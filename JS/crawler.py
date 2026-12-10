@@ -20,9 +20,9 @@ SOURCE_PATH = "JSTV"
 SOURCE_NAME = "江苏"
 REQ_SLEEP_MIN = 3.5
 REQ_SLEEP_MAX = 6.0
-OUTPUT_DIR = "EPG"
+OUTPUT_DIR = "JS"   # 输出文件夹：仓库根目录/JS
 
-# ✅完全复制网页原始频道名，严格全匹配，其余全部丢弃地市台
+# ✅网页抓取到的江苏省级台原始名称，严格全字匹配
 JIANGSU_PROVINCE_CHANNELS = {
     "江苏卫视",
     "江苏综艺频道",
