@@ -145,7 +145,6 @@ class TvmaoEPG:
         if not self.channels:
             print("无频道数据，跳过保存")
             return
-
         os.makedirs(self.output_dir, exist_ok=True)
         root = ET.Element("tv")
         for cid, cname in sorted(self.channels.items()):
@@ -167,11 +166,11 @@ class TvmaoEPG:
         gz_path = os.path.join(self.output_dir, "tvmao.xml.gz")
         with gzip.open(gz_path, "wt", encoding="utf-8") as f:
             f.write(pretty_xml)
-        print(f"\n完成：频道 {len(self.channels)}，节目 {len(self.programs)}")
-        print(f"输出完成：{gz_path}")
+        print(f"\n输出完成：{gz_path}")
 
 
 def main():
+    # 读取同目录下的省份配置
     crawler = TvmaoEPG(json_path="JS/province.json", output_dir="JS")
     crawler.crawl()
     crawler.save_gz_only()
