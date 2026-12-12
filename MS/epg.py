@@ -222,20 +222,6 @@ except Exception as err:
     print(f"⚠️ kuke31 源拉取失败：{err}")
 
 try:
-    url_mye = "https://tv.evorit.dpdns.org/epgphp/t.xml.gz"
-    print(f"\n拉取外部源：{url_mye}")
-    resp = requests.get(url_mye, headers=headers, timeout=90)
-    resp.raise_for_status()
-    raw_gz = gzip.decompress(resp.content)
-    raw_str = raw_gz.decode("utf-8", errors="replace")
-    clean_str = clean_xml_illegal_chars(raw_str)
-    xml = etree.fromstring(clean_str.encode("utf-8"))
-    process_xml_data(xml, "MYE")
-    print("✅ MYE 完成")
-except Exception as err:
-    print(f"⚠️ MYE 源拉取失败：{err}")
-
-try:
     url_sh = "https://epg.deny.vip/sh/tel-epg.xml"
     print(f"\n拉取外部源：{url_sh}")
     resp = requests.get(url_sh, headers=headers, timeout=90)
