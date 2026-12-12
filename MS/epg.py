@@ -222,7 +222,7 @@ except Exception as err:
     print(f"⚠️ kuke31 源拉取失败：{err}")
 
 try:
-    url_tj = "http://www.tjblwhcm.com:8089/xmltv.xml"
+    url_tj = "http://www.tjblwhcm.com:8999/xmltv.xml"
     print(f"\n拉取外部源：{url_tj}")
     resp = requests.get(url_tj, headers=headers, timeout=90)
     resp.raise_for_status()
