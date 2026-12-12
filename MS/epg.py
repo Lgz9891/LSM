@@ -222,19 +222,6 @@ except Exception as err:
     print(f"⚠️ kuke31 源拉取失败：{err}")
 
 try:
-    url_tj = "http://www.tjblwhcm.com:8999/xmltv.xml"
-    print(f"\n拉取外部源：{url_tj}")
-    resp = requests.get(url_tj, headers=headers, timeout=90)
-    resp.raise_for_status()
-    raw_str = resp.content.decode("utf-8", errors="replace")
-    clean_str = clean_xml_illegal_chars(raw_str)
-    xml = etree.fromstring(clean_str.encode("utf-8"))
-    process_xml_data(xml, "TJ")
-    print("✅ 天津完成")
-except Exception as err:
-    print(f"⚠️ 天津源拉取失败：{err}")
-
-try:
     url_sh = "https://epg.deny.vip/sh/tel-epg.xml"
     print(f"\n拉取外部源：{url_sh}")
     resp = requests.get(url_sh, headers=headers, timeout=90)
