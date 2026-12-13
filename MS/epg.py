@@ -55,7 +55,7 @@ try:
     with open("channel_map.json", "r", encoding="utf-8") as f:
         ID_MAP = json.load(f)
     # 加在这里
-    ID_MAP = {k: v for k, v in ID_MAP.items() if not k.startswith("_comment")}
+    ID_MAP = {k: v for k, v in ID_MAP.items() if not k.startswith("===")}
     print(f"✅ 成功加载频道映射，一共 {len(ID_MAP)} 个频道")
 except Exception as e:
     print(f"❌ channel_map.json 读取失败：{e}")
