@@ -2,7 +2,9 @@ name: Auto Update EPG
 
 on:
   schedule:
-    - cron: '0 */8 * * *'
+    - cron: '50 0 * * *'   # UTC 00:50 → 北京时间08:50
+    - cron: '50 8 * * *'   # UTC 08:50 → 北京时间16:50
+    - cron: '50 16 * * *'  # UTC 16:50 → 北京时间00:50
   workflow_dispatch:
 
 permissions:
