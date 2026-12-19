@@ -1,262 +1,356 @@
-🏵️港澳頻道🏵️,#genre#
-翡翠台(多音轨),vstc://6000
+🏵️央视频道🏵️,#genre#
+CCTV1,vstc://6237
+CCTV2,vstc://6238
+CCTV3,vstc://6239
+CCTV4,vstc://6240
+CCTV5,vstc://6241
+CCTV6,vstc://6242
+CCTV7,vstc://6243
+CCTV8,vstc://6244
+CCTV9,vstc://6245
+CCTV10,vstc://6246
+CCTV11,vstc://6247
+CCTV12,vstc://6248
+CCTV13,vstc://6249
+CCTV14,vstc://6250
+CCTV15,vstc://6251
+CCTV16,vstc://6252
+CCTV17,vstc://6253
+CCTV5+,vstc://6254
+CGTN,vstc://6255
+CGTN纪录,vstc://6258
+CGTN法语,vstc://6256
+CGTN俄语,vstc://6257
+CGTN阿语,vstc://6259
+CETV1,vstc://6316
+CHC影迷电影,vstc://6312
+CHC家庭影院,vstc://6313
+CHC动作电影,vstc://6314
+🏵️卫视频道🏵️,#genre#
+河北卫视,vstc://6287
+河南卫视,vstc://6279
+北京卫视,vstc://6267
+天津卫视,vstc://6261
+湖南卫视,vstc://6262
+湖北卫视,vstc://6260
+东方卫视,vstc://6265
+东南卫视,vstc://6273
+江苏卫视,vstc://6268
+江西卫视,vstc://6285
+广东卫视,vstc://6266
+广西卫视,vstc://6270
+深圳卫视,vstc://6264
+浙江卫视,vstc://6263
+安徽卫视,vstc://6278
+甘肃卫视,vstc://6286
+青海卫视,vstc://6274
+云南卫视,vstc://6275
+贵州卫视,vstc://6276
+四川卫视,vstc://6272
+重庆卫视,vstc://6271
+山东卫视,vstc://6269
+山西卫视,vstc://6282
+陜西卫视,vstc://6280
+黑龙江卫视,vstc://6290
+吉林卫视,vstc://6289
+辽宁卫视,vstc://6288
+新疆卫视,vstc://6283
+西藏卫视,vstc://6281
+内蒙古卫视,vstc://6291
+宁夏卫视,vstc://6277
+海南卫视,vstc://6284
+大湾区卫视,vstc://6294
+
+🏵️数字频道🏵️,#genre#
+女性时尚,vstc://6295
+央视精品,vstc://6296
+央视台球,vstc://6297
+第一剧场,vstc://6298
+怀旧剧场,vstc://6299
+风云音乐,vstc://6300
+风云足球,vstc://6301
+风云剧场,vstc://6303
+世界地理,vstc://6302
+高尔夫网球,vstc://6315
+都市剧场,vstc://6305
+五星体育,vstc://6306
+优漫卡通,vstc://6588
+哈哈炫动,vstc://6589
+嘉佳卡通,vstc://6309
+金鹰卡通,vstc://6310
+卡酷少儿,vstc://6311
+求索纪录,vstc://6205
+四海钓鱼,vstc://6587
+第一財经,vstc://6643
+金鹰纪实,vstc://6645
+中国电影频道,vstc://6633
+
+🏵️地方频道🏵️,#genre#
+广东体育,vstc://6304
+广东新闻,vstc://6712
+广东体育,vstc://6304
+广州综合,vstc://6481
+广州新闻,vstc://6485
+南国都市,vstc://6689
+北京影视,vstc://6690
+北京体育,vstc://6308
+湖南经视,vstc://6651
+湖南电影台,vstc://6642
+🏵️港澳频道🏵️,#genre#
+凤凰中文,vstc://6027
+凤凰香港,vstc://6028
+凤凰資訊,vstc://6029
+翡翠台,vstc://6000
 明珠台,vstc://6001
-VIU TV(多音轨),vstc://6002
-RHK 31,vstc://6003
-RHK 32,vstc://6004
-ViuTV six(多音轨),vstc://6005
-TVB PLUS(多音轨),vstc://6006
-HOY TV76,vstc://6007
-HOY TV77(多音轨),vstc://6008
-HOY TV78(多音轨),vstc://6009
-澳門蓮花HD,vstc://6530
-澳視澳門HD,vstc://6743
-澳視葡文HD,vstc://6744
-澳門體育HD,vstc://6326
-澳門資訊HD,vstc://6745
-澳門綜藝HD,vstc://6746
-澳門-Macau,vstc://6747
-翡翠台(澳洲時區),vstc://6399
-翡翠台(英國時區),vstc://6400
-TVB 生活台(多音轨),vstc://6397
-TVB 功夫台(多音轨),vstc://6394
-TVB 星河台(多音轨),vstc://6379
-TVB 18 台,vstc://6378
-有線 18 台,vstc://6396
-TVB 88 台(多音轨),vstc://6398
+TVB Plus,vstc://6006
+VIUTV,vstc://6002
+VIUTV6,vstc://6005
+RTHK31,vstc://6003
+RTHK32,vstc://6004
+HOY76,vstc://6007
+HOY77,vstc://6008
+HOY78,vstc://6009
+翡翠台(澳洲时区),vstc://6399
+翡翠台(英国时区),vstc://6400
+TVB生活台,vstc://6397
+TVB功夫,vstc://6394
+TVB星河,vstc://6379
+TVB18台,vstc://6378
+有线18台,vstc://6396
+TVB88台,vstc://6398
 Popc,vstc://6010
-無線新聞台(多音轨),vstc://6011
-NOW 新聞台(多音轨),vstc://6012
-NOW 直播台(多音轨),vstc://6013
-NOW 財經台(多音轨),vstc://6014
-Now 爆谷台(多音轨),vstc://6015
-Now 星影台(多音轨),vstc://6016
-Now 華劇台(多音轨),vstc://6293
-MOVIE MOVIE(多音轨),vstc://6713
-Now Golf 2(多音轨),vstc://6742
-Now Golf 3(多音轨),vstc://6595
-NOW  Prime(多音轨),vstc://6017
-NOW 英超 621(多音轨),vstc://6018
-NOW  NBA 641(test),vstc://6529
-NOW sports 1(多音轨),vstc://6522
-NOW sports 2(多音轨),vstc://6523
-NOW sports 3(多音轨),vstc://6524
-NOW sports 4(多音轨),vstc://6525
-NOW sports 5(多音轨),vstc://6526
-NOW sports 6(多音轨),vstc://6527
-NOW sports 7(多音轨),vstc://6528
-Now Sports Plus(多音轨),vstc://6418
-千禧經典台,vstc://6019
-TVB 兒童台(多音轨),vstc://6020
-黃金華語劇(多音轨),vstc://6021
-TVB 華語劇(多音轨),vstc://6022
-TVB 戲曲台(多音轨),vstc://6023
-TVB 亞洲劇(多音轨),vstc://6024
-TVB 粵語台,vstc://6025
-TVB    EYT,vstc://6656
-TVB 獎門人,vstc://6655
-TVB 識食台,vstc://6657
-TVB 識嘆台,vstc://6658
-TVB 音樂台,vstc://6659
-TVB 金曲台,vstc://6660
-TVB 煲劇台,vstc://6661
-TVB 劇場台,vstc://6662
-TVB 話當年,vstc://6663
-TVB 體育台,vstc://6664
-黃金翡翠台,vstc://6026
-鳳凰中文台,vstc://6027
-鳳凰香港台,vstc://6028
-鳳凰資訊台,vstc://6029
-TVB娛樂新聞,vstc://6030
-美亞電影台(多音轨),vstc://6031
-天映經典頻道(多音轨),vstc://6032
-🏵️台灣頻道🏵️,#genre#
-台視,vstc://6033
-中視,vstc://6034
-民視,vstc://6035
-華視,vstc://6036
-公視,vstc://6037
-公視2,vstc://6038
-公視戲劇台,vstc://6039
-民視第壹台,vstc://6040
-民視台灣台,vstc://6041
-民視影劇台,vstc://6042
-民視綜藝台,vstc://6043
-龍華戲劇台,vstc://6044
-龍華影劇台,vstc://6045
-龍華偶像台,vstc://6046
-龍華日韓台,vstc://6047
-龍華經典台,vstc://6048
-龍華卡通台,vstc://6049
-MOMO親子台,vstc://6050
-MOMO綜合台,vstc://6051
-緯來綜合台,vstc://6052
-緯來戲劇台,vstc://6053
-緯來育樂台,vstc://6054
-緯來日本台,vstc://6055
-緯來體育台,vstc://6056
-緯來精采台,vstc://6711
-三立台灣台,vstc://6057
-三立戲劇台,vstc://6058
-三立綜合台,vstc://6059
+无线新闻台,vstc://6011
+NOW新闻台,vstc://6012
+NOW直播台,vstc://6013
+NOW財经台,vstc://6014
+Now爆谷台,vstc://6015
+Now星影台,vstc://6016
+Now华剧台,vstc://6293
+MOVIE MOVIE,vstc://6713
+Now Golf2,vstc://6742
+Now Golf3,vstc://6595
+NOW Prime,vstc://6017
+NOW 英超 621,vstc://6018
+NOW NBA 641(test),vstc://6529
+NOW sports 1,vstc://6522
+NOW sports 2,vstc://6523
+NOW sports 3,vstc://6524
+NOW sports 4,vstc://6525
+NOW sports 5,vstc://6526
+NOW sports 6,vstc://6527
+NOW sports 7,vstc://6528
+Now Sports Plus,vstc://6418
+千禧经典台,vstc://6019
+TVB儿童台,vstc://6020
+黄金华语剧,vstc://6021
+TVB华语剧,vstc://6022
+TVB戏曲台,vstc://6023
+TVB亚洲剧,vstc://6024
+TVB粵语台,vstc://6025
+TVBEYT,vstc://6656
+TVB奖门人,vstc://6655
+TVB识食台,vstc://6657
+TVB识叹台,vstc://6658
+TVB音乐台,vstc://6659
+TVB金曲台,vstc://6660
+TVB煲剧台,vstc://6661
+TVB剧场台,vstc://6662
+TVB话当年,vstc://6663
+TVB体育台,vstc://6664
+黄金翡翠台,vstc://6026
+娛乐新闻,vstc://6030
+美亚电影台,vstc://6031
+天映经典,vstc://6032
+澳门莲花,vstc://6530
+澳视澳门,vstc://6743
+澳视葡文,vstc://6744
+澳门体育,vstc://6326
+澳门资讯,vstc://6745
+澳门综艺,vstc://6746
+澳门MACAU,vstc://6747
+🏵️台湾频道🏵️,#genre#
+台视,vstc://6033
+中视,vstc://6034
+民视,vstc://6035
+华视,vstc://6036
+公视,vstc://6037
+公视2,vstc://6038
+公视戏剧台,vstc://6039
+民视第一台,vstc://6040
+民视台湾台,vstc://6041
+民视影剧台,vstc://6042
+民视综艺台,vstc://6043
+龙华戏剧台,vstc://6044
+龙华影剧台,vstc://6045
+龙华偶像台,vstc://6046
+龙华日韓台,vstc://6047
+龙华经典台,vstc://6048
+龙华卡通台,vstc://6049
+MOMO亲子台,vstc://6050
+MOMO综合台,vstc://6051
+纬來综合台,vstc://6052
+纬來戏剧台,vstc://6053
+纬來育乐台,vstc://6054
+纬來日本台,vstc://6055
+纬來体育台,vstc://6056
+纬來精采台,vstc://6711
+三立台湾台,vstc://6057
+三立戏剧台,vstc://6058
+三立综合台,vstc://6059
 三立都會台,vstc://6060
 TVBS,vstc://6210
-TVBS-N HD,vstc://6213
-TVBS asia,vstc://6395
+TVBS-N,vstc://6213
+TVBSasia,vstc://6395
 TVBS精采台,vstc://6061
-TVBS-G  HD,vstc://6062
+TVBS-G,vstc://6062
 ELTA影居台,vstc://6063
-ELTA綜合台,vstc://6064
+ELTA综合台,vstc://6064
 ELTA日韓台,vstc://6066
-EYE 旅遊台,vstc://6065
-EYE 戲劇台,vstc://6233
+EYE旅遊台,vstc://6065
+EYE戏剧台,vstc://6233
 八大第壹台,vstc://6067
-八大綜合台,vstc://6068
-八大戲劇台,vstc://6069
-八大娛樂台,vstc://6070
+八大综合台,vstc://6068
+八大戏剧台,vstc://6069
+八大娛乐台,vstc://6070
 八大精彩台,vstc://6071
-八大綜藝台,vstc://6072
-采昌影劇台,vstc://6073
-華藝綜合台,vstc://6074
-靖天日本台,vstc://6075
-靖天戲劇台,vstc://6076
-靖天國際台,vstc://6077
-靖天歡樂台,vstc://6078
-靖天綜合台,vstc://6079
-靖天資訊台,vstc://6080
-靖天育樂台,vstc://6081
-靖天卡通台,vstc://6082
-靖洋戲劇台,vstc://6083
-靖洋卡通台,vstc://6084
-中視菁采台,vstc://6085
-中視經典台,vstc://6086
-台灣戲劇台,vstc://6087
-中天綜合台,vstc://6088
-中天娛樂台,vstc://6089
-東森戲劇台,vstc://6090
-東森綜合台,vstc://6091
-東森超視台,vstc://6092
-東森幼幼台,vstc://6093
+八大综艺台,vstc://6072
+采昌影剧台,vstc://6073
+华艺综合台,vstc://6074
+靖天日本,vstc://6075
+靖天戏剧,vstc://6076
+靖天国际,vstc://6077
+靖天歡乐,vstc://6078
+靖天综合,vstc://6079
+靖天資訊台vstc://6080
+靖天育乐,vstc://6081
+靖天卡通,vstc://6082
+靖洋戏剧,vstc://6083
+靖洋卡通,vstc://6084
+中视菁采台,vstc://6085
+中视经典台,vstc://6086
+台湾戏剧台,vstc://6087
+中天综合台,vstc://6088
+中天娛乐台,vstc://6089
+东森戏剧台,vstc://6090
+东森综合台,vstc://6091
+东森超视台,vstc://6092
+东森幼幼台,vstc://6093
 美食星球台,vstc://6094
-亞洲旅遊台,vstc://6095
-亞洲美食台,vstc://6096
-高點綜合台,vstc://6097
-台視綜合台,vstc://6098
-韓國娛樂台,vstc://6706
-JET 綜合台,vstc://6099
-國興衛視台,vstc://6100
-非凡商業台,vstc://6101
-第一商業台,vstc://6102
-年代MUCH台,vstc://6103
-東風衛視台,vstc://6104
-霹靂台灣台,vstc://6105
-客家電視台,vstc://6106
-金光布袋戲,vstc://6107
-國會頻道1台,vstc://6108
-國會頻道2台,vstc://6109
-原住民電視台,vstc://6110
-豬哥亮歌廳秀,vstc://6111
-空中英語教室,vstc://6112
-麥卡貝綜藝台,vstc://6614
-ETtoday綜合台,vstc://6433
-ELTV生活英語台,vstc://6113
-LiveABC互動英語頻道,vstc://6115
+亚洲旅遊台,vstc://6095
+亚洲美食台,vstc://6096
+高点综合台,vstc://6097
+台视综合台,vstc://6098
+韓国娛乐台,vstc://6706
+JET综合台,vstc://6099
+国兴卫视,vstc://6100
+非凡商业台,vstc://6101
+第一商业台,vstc://6102
+年代MUCH,vstc://6103
+东风37,vstc://6104
+霹雳台湾台,vstc://6105
+客家电视台,vstc://6106
+金光布袋戏,vstc://6107
+国会频道1台,vstc://6108
+国会频道2台,vstc://6109
+原住民电视台,vstc://6110
+猪哥亮歌厅秀,vstc://6111
+空中英语教室,vstc://6112
+麥卡貝综艺台,vstc://6614
+ETtoday综合台,vstc://6433
+ELTV生活英语台,vstc://6113
+LiveABC互动英语频道,vstc://6115
 CN卡通,vstc://6116
 Animax,vstc://6117
-Nicke Jr(多音轨),vstc://6118
+NickeJr,vstc://6118
 曼迪日本台,vstc://6586
-Nickelodeon(多音轨),vstc://6119
-BBCcbeebies(多音轨),vstc://6120
-CARTOONITO(多音轨),vstc://6121
-Dreamworks(多音轨),vstc://6122
-人間衛視,vstc://6123
-大愛一台,vstc://6124
-大愛二台,vstc://6125
-華藏衛視,vstc://6126
+Nickelodeon,vstc://6119
+BBC cbeebies,vstc://6120
+CARTOONITO,vstc://6121
+Dreamworks,vstc://6122
+人間卫视,vstc://6123
+大爱一台,vstc://6124
+大爱二台,vstc://6125
+华藏卫视,vstc://6126
 好消息1台,vstc://6127
 好消息2台,vstc://6128
-唯心電視台,vstc://6424
-無上師電視,vstc://6425
-生命電視台,vstc://6129
-佛衛慈悲台,vstc://6130
-古典音樂台,vstc://6131
-電影原聲台CMusic,vstc://6132
-Mezzo Live HD,vstc://6134
-FashionBox,vstc://6135
-Z,vstc://6136
-時尚運動X,vstc://6138
-智林體育台,vstc://6139
+唯心电视台,vstc://6424
+古典音乐台,vstc://6131
+电影原声台CMusic,vstc://6132
+Mezzo Live,vstc://6134
+Fashion Box,vstc://6135
+Z频道,vstc://6136
+时尚運动X,vstc://6138
+智林体育台,vstc://6139
 博斯魅力台,vstc://6140
-博斯網球台,vstc://6141
+博斯网球台,vstc://6141
 EURO SPORTS,vstc://6144
 TRACE Urban,vstc://6145
-Hami體育1台,vstc://6325
-ELTA寵物運動,vstc://6650
-ELTA體育MAX1台,vstc://6634
-ELTA體育MAX2台,vstc://6635
-ELTA體育MAX3台,vstc://6636
-ELTA體育MAX4台,vstc://6638
-ELTA體育MAX5台,vstc://6639
-ELTA體育MAX6台,vstc://6640
-ELTA體育MAX7台,vstc://6641
-ELTA體育MAX8台,vstc://6649
-ELTA體育台1(多音轨),vstc://6146
-ELTA體育台2(多音轨),vstc://6147
-ELTA體育台3(多音轨),vstc://6148
-ELTA體育台4(多音轨),vstc://6149
-博斯高球一台,vstc://6142
-博斯高球二台,vstc://6143
-博斯無限一台,vstc://6150
-博斯無限二台,vstc://6151
-博斯運動一台,vstc://6152
-博斯運動二台,vstc://6153
-DAZN 1,vstc://6154
-DAZN 2,vstc://6155
-DAZN 3,vstc://6710
-Ginx TV電競頻道(多音轨),vstc://6156
+Hami体育1台,vstc://6325
+ELTA宠物运动,vstc://6650
+ELTA体育MAX1台,vstc://6634
+ELTA体育MAX2台,vstc://6635
+ELTA体育MAX3台,vstc://6636
+ELTA体育MAX4台,vstc://6638
+ELTA体育MAX5台,vstc://6639
+ELTA体育MAX6台,vstc://6640
+ELTA体育MAX7台,vstc://6641
+ELTA体育MAX8台,vstc://6649
+ELTA体育台1,vstc://6146
+ELTA体育台2,vstc://6147
+ELTA体育台3,vstc://6148
+ELTA体育台4,vstc://6149
+博斯高尔夫1,vstc://6142
+博斯高尔夫2,vstc://6143
+博斯无限1,vstc://6150
+博斯无限2台,vstc://6151
+博斯运动1,vstc://6152
+博斯运动2,vstc://6153
+DAZN1,vstc://6154
+DAZN2,vstc://6155
+DAZN3,vstc://6710
 TRACE Sport Stars,vstc://6157
 AXN,vstc://6158
-壹電影,vstc://6159
-HBO  HD,vstc://6160
-HBO原創,vstc://6161
-HBO強檔,vstc://6162
+壹电影,vstc://6159
+HBO,vstc://6160
+HBO原创,vstc://6161
+HBO强档,vstc://6162
 HBO家庭,vstc://6163
 CINEMAX,vstc://6164
-數位電影台,vstc://6165
-靖天電影台,vstc://6166
-靖天映畫台,vstc://6167
-緯來電影台,vstc://6169
-東森洋片台,vstc://6170
-東森電影台,vstc://6171
-龍華洋片台,vstc://6172
-龍華電影台,vstc://6173
-龍祥電影台,vstc://6174
-美亞電影台,vstc://6175
-amc最愛電影,vstc://6176
-KIX動作電影,vstc://6177
-好萊塢電影台,vstc://6178
-華納電視頻道,vstc://6179
-CinemaWorld,vstc://6496
-CATCHPLAY電影台,vstc://6180
-Thrill驚慄電影台,vstc://6181
-Tvn,vstc://6182
+数位电影台,vstc://6165
+靖天电影台,vstc://6166
+靖天映画台,vstc://6167
+纬來电影台,vstc://6169
+东森洋片台,vstc://6170
+东森电影台,vstc://6171
+龙华洋片台,vstc://6172
+龙华电影台,vstc://6173
+龙祥电影台,vstc://6174
+美亚电影台,vstc://6175
+amc最爱电影,vstc://6176
+KixTV,vstc://6177
+好萊塢电影台,vstc://6178
+华纳影视,vstc://6179
+Cinema World,vstc://6496
+CATCHPLAY电影台,vstc://6180
+Thrill惊悚电影台,vstc://6181
+TVN,vstc://6182
 TLC,vstc://6183
 HGTV,vstc://6184
 INULTRA,vstc://6185
-探索頻道,vstc://6186
-動物星球,vstc://6187
-歷史頻道,vstc://6188
-幸福空間,vstc://6189
+探索频道,vstc://6186
+动物星球,vstc://6187
+历史频道,vstc://6188
+幸福空间,vstc://6189
 Ci罪案偵緝,vstc://6190
-達文西頻道,vstc://6191
-麥哲倫頻道,vstc://6491
-數位紀實台,vstc://6597
-Smart知識台,vstc://6192
-探索頻道ASIA,vstc://6193
-探索科學頻道,vstc://6194
+达文西频道,vstc://6191
+麥哲倫频道,vstc://6491
+数位纪实台,vstc://6597
+Smart 知识台,vstc://6192
+探索频道ASIA,vstc://6193
+探索科學频道,vstc://6194
 探索家庭健康,vstc://6195
-探索動力頻道,vstc://6196
-CNEX紀實頻道,vstc://6197
+探索动力频道,vstc://6196
+CNEX纪实频道,vstc://6197
 Lifetime,vstc://6198
 BBC Earth,vstc://6199
 ROCK Action,vstc://6200
@@ -265,7 +359,7 @@ PET CLUB TV,vstc://6202
 ROCK X Stream,vstc://6203
 Travel Channel,vstc://6204
 Global Trekker,vstc://6593
-BBC Lifestyle HD,vstc://6206
+BBC Lifestyle,vstc://6206
 ROCK Entertainment,vstc://6207
 DW,vstc://6321
 CNN,vstc://6208
@@ -274,470 +368,40 @@ TVBS,vstc://6210
 FOX news,vstc://6137
 ABC News,vstc://6320
 SKY NEWS,vstc://6211
-TV5Monde,vstc://6330
+TV5 Monde,vstc://6330
 Euronews,vstc://6318
 FRANCE 24,vstc://6212
-TVBS-N HD,vstc://6213
-鏡新聞频道,vstc://6331
-公視新聞台,vstc://6327
-中天新聞台,vstc://6214
-中天新聞二,vstc://6317
-非凡新聞台,vstc://6215
-東森新聞台,vstc://6216
-民視新聞台,vstc://6217
-年代新聞台,vstc://6218
-三立新聞台,vstc://6219
-三立 iNEWS,vstc://6220
-壹電視新聞,vstc://6221
-台視新聞台,vstc://6222
-台視財經台,vstc://6223
-華視新聞台,vstc://6224
-中視新聞台,vstc://6225
-中天亞洲台,vstc://6226
-東森財經台,vstc://6227
-寰宇財經台,vstc://6228
-寰宇新聞台,vstc://6229
-彭博財經台,vstc://6230
-今日俄羅斯,vstc://6231
-半島新聞台,vstc://6232
-阿裏郎電視台,vstc://6234
-NHK新聞資訊台,vstc://6235
-寰宇新聞台灣台,vstc://6236
-🏵️大陸頻道🏵️,#genre#
-CCTV-1 HD,vstc://6237
-CCTV-2 HD,vstc://6238
-CCTV-3 HD,vstc://6239
-CCTV-4 HD,vstc://6240
-CCTV-5 HD,vstc://6241
-CCTV-6 HD,vstc://6242
-CCTV-7 HD,vstc://6243
-CCTV-8 HD,vstc://6244
-CCTV-9 HD,vstc://6245
-CCTV-10 HD,vstc://6246
-CCTV-11 HD,vstc://6247
-CCTV-12 HD,vstc://6248
-CCTV-13 HD,vstc://6249
-CCTV-14 HD,vstc://6250
-CCTV-15 HD,vstc://6251
-CCTV-16 HD,vstc://6252
-CCTV-17 HD,vstc://6253
-CCTV-5+HD,vstc://6254
-CCTV英語台,vstc://6255
-CCTV法語台,vstc://6256
-CCTV俄語台,vstc://6257
-CCTV記錄台,vstc://6258
-CCTV阿拉伯,vstc://6259
-湖北衛視HD,vstc://6260
-天津衛視HD,vstc://6261
-湖南衛視HD,vstc://6262
-浙江衛視HD,vstc://6263
-深圳衛視HD,vstc://6264
-東方衛視HD,vstc://6265
-廣東衛視HD,vstc://6266
-北京衛視HD,vstc://6267
-江蘇衛視HD,vstc://6268
-山東衛視HD,vstc://6269
-廣西衛視HD,vstc://6270
-重慶衛視HD,vstc://6271
-四川衛視HD,vstc://6272
-東南衛視HD,vstc://6273
-青海衛視HD,vstc://6274
-雲南衛視HD,vstc://6275
-貴州衛視HD,vstc://6276
-寧夏衛視HD,vstc://6277
-安徽衛視HD,vstc://6278
-河南衛視HD,vstc://6279
-陜西衛視HD,vstc://6280
-西藏衛視HD,vstc://6281
-山西衛視HD,vstc://6282
-新疆衛視HD,vstc://6283
-海南衛視HD,vstc://6284
-江西衛視HD,vstc://6285
-甘肅衛視HD,vstc://6286
-河北衛視HD,vstc://6287
-遼寧衛視HD,vstc://6288
-吉林衛視HD,vstc://6289
-黑龍江衛視,vstc://6290
-內蒙古衛視,vstc://6291
-廣東珠江HD,vstc://6292
-大灣區衛視,vstc://6294
-女性時尚HD,vstc://6295
-央視精品HD,vstc://6296
-央視台球HD,vstc://6297
-第一劇場HD,vstc://6298
-懷舊劇場HD,vstc://6299
-風雲音樂HD,vstc://6300
-風雲足球HD,vstc://6301
-世界地理HD,vstc://6302
-風雲劇場HD,vstc://6303
-廣東體育HD,vstc://6304
-都市劇場HD,vstc://6305
-五星體育HD,vstc://6306
-北京體育HD,vstc://6308
-北京影視HD,vstc://6690
-優漫卡通HD,vstc://6588
-哈哈炫動HD,vstc://6589
-嘉佳卡通HD,vstc://6309
-金鷹卡通HD,vstc://6310
-卡酷少兒HD,vstc://6311
-求索紀錄HD,vstc://6205
-四海釣魚HD,vstc://6587
-廣東新聞HD,vstc://6712
-廣州綜合HD,vstc://6481
-廣州新聞HD,vstc://6485
-南國都市HD,vstc://6689
-湖南經視HD,vstc://6651
-第一財經HD,vstc://6643
-湖南電影台,vstc://6642
-金鷹紀實頻道,vstc://6645
-中國電影頻道,vstc://6633
-CHC影迷電影,vstc://6312
-CHC家庭影院,vstc://6313
-CHC動作電影,vstc://6314
-高爾夫網球HD,vstc://6315
-中國教育電視台-1,vstc://6316
-🏵️地方頻道🏵️,#genre#
-大灣區衛視,vstc://6294
-廣東新聞HD,vstc://6712
-廣州綜合HD,vstc://6481
-廣州新聞HD,vstc://6485
-北京影視HD,vstc://6690
-南國都市HD,vstc://6689
-湖南經視HD,vstc://6651
-湖南電影台,vstc://6642
-第一財經HD,vstc://6643
-快樂垂釣HD,vstc://6644
-金鷹紀實HD,vstc://6645
-四海釣魚HD,vstc://6587
-廣東體育HD,vstc://6304
-都市劇場HD,vstc://6305
-五星體育HD,vstc://6306
-北京體育HD,vstc://6308
-優漫卡通HD,vstc://6588
-哈哈炫動HD,vstc://6589
-嘉佳卡通HD,vstc://6309
-金鷹卡通HD,vstc://6310
-卡酷少兒HD,vstc://6311
-🏵️體育頻道🏵️,#genre#
-Z,vstc://6136
-NBA,vstc://6457
-CCTV-5 HD,vstc://6241
-CCTV-5+,vstc://6254
-CCTV-16,vstc://6252
-TVB 18 台,vstc://6378
-NOW  Prime(多音轨),vstc://6017
-澳門體育HD,vstc://6326
-四海釣魚HD,vstc://6587
-快樂垂釣HD,vstc://6644
-央視台球HD,vstc://6297
-風雲足球HD,vstc://6301
-廣東體育HD,vstc://6304
-五星體育HD,vstc://6306
-北京體育HD,vstc://6308
-時尚運動X,vstc://6138
-緯來體育台,vstc://6056
-智林體育台,vstc://6139
-博斯魅力台,vstc://6140
-博斯網球台,vstc://6141
-EURO SPORTS,vstc://6144
-TRACE Urban,vstc://6145
-Hami體育1台,vstc://6325
-ELTA寵物運動,vstc://6650
-ELTA體育MAX1台,vstc://6634
-ELTA體育MAX2台,vstc://6635
-ELTA體育MAX3台,vstc://6636
-ELTA體育MAX4台,vstc://6638
-ELTA體育MAX5台,vstc://6639
-ELTA體育MAX6台,vstc://6640
-ELTA體育MAX7台,vstc://6641
-ELTA體育MAX8台,vstc://6649
-ELTA體育台1(多音轨),vstc://6146
-ELTA體育台2(多音轨),vstc://6147
-ELTA體育台3(多音轨),vstc://6148
-ELTA體育台4(多音轨),vstc://6149
-博斯高球一台,vstc://6142
-博斯高球二台,vstc://6143
-博斯無限一台,vstc://6150
-博斯無限二台,vstc://6151
-博斯運動一台,vstc://6152
-博斯運動二台,vstc://6153
-高爾夫網球HD,vstc://6315
-Now Golf 2(多音轨),vstc://6742
-Now Golf 3(多音轨),vstc://6595
-NOW 英超 621(多音轨),vstc://6018
-NOW  NBA 641(test),vstc://6529
-NOW sports 1(多音轨),vstc://6522
-NOW sports 2(多音轨),vstc://6523
-NOW sports 3(多音轨),vstc://6524
-NOW sports 4(多音轨),vstc://6525
-NOW sports 5(多音轨),vstc://6526
-NOW sports 6(多音轨),vstc://6527
-NOW sports 7(多音轨),vstc://6528
-Now Sports Plus(多音轨),vstc://6418
-DAZN 1,vstc://6154
-DAZN 2,vstc://6155
-DAZN 3,vstc://6710
-Ginx TV電競頻道(多音轨),vstc://6156
-TRACE Sport Stars,vstc://6157
-TSN1,vstc://6719
-TSN2,vstc://6720
-TSN3,vstc://6721
-TSN4,vstc://6722
-TSN5,vstc://6723
-SNE,vstc://6724
-GOLF,vstc://6518
-SPOTV,vstc://6419
-SPOTV2,vstc://6420
-W-Sport,vstc://6727
-HubPremier1,vstc://6411
-HubPremier2,vstc://6412
-HubSports_1,vstc://6404
-HubSports_2,vstc://6405
-HubSports_3,vstc://6406
-HubSports_4,vstc://6407
-HubSports_5,vstc://6408
-HubSports_6,vstc://6426
-HubSports_7,vstc://6427
-HubSports_8,vstc://6428
-Fight Sports,vstc://6688
-Beinsports 1,vstc://6421
-Beinsports 2,vstc://6422
-Beinsports 3,vstc://6423
-TNTSports 1,vstc://6446
-TNTSports 2,vstc://6447
-TNTSports 3,vstc://6448
-TNTSports 4,vstc://6449
-Skysports F1,vstc://6440
-Skysports Mix,vstc://6444
-Skysports Golf,vstc://6439
-Skysports News,vstc://6435
-Skysports Plus,vstc://6741
-Skysports Action,vstc://6442
-Skysports Racing,vstc://6445
-Skysports Tennis,vstc://6684
-Skysports Cricket,vstc://6438
-Skysports Football,vstc://6437
-Skysports Mainevent,vstc://6436
-Skysports Premierleague,vstc://6434
-Футбол,vstc://6730
-Матч ТВ,vstc://6307
-МАТЧ! БОЕЦ,vstc://6734
-МАТЧ! ИГРА,vstc://6735
-МАТЧ! АРЕНА,vstc://6736
-МАТЧ! СТРАНА,vstc://6737
-МАТЧ! ФУТБОЛ 1,vstc://6738
-МАТЧ! ФУТБОЛ 2,vstc://6739
-МАТЧ! ФУТБОЛ 3,vstc://6740
-STAR SPORTS1,vstc://6696
-STAR SPORTS2,vstc://6697
-STAR SPORT SELECT1,vstc://6694
-STAR SPORT SELECT2,vstc://6695
-Astro_Arena,vstc://6482
-Astro_Arena2,vstc://6483
-Astro_Arenbola,vstc://6520
-Astro_Arenbola2,vstc://6521
-Astro_Football,vstc://6513
-Astro_Badminton,vstc://6512
-Astro_Sports puls,vstc://6516
-Astro_Premier league1,vstc://6510
-Astro_Premier league2,vstc://6511
-🏵電影頻道🏵️,#genre#
-CM+(多音轨),vstc://6431
-MCE,vstc://6490
-AXN,vstc://6158
-Popc,vstc://6010
-HITS,vstc://6430
-壹電影,vstc://6159
-HBO  HD,vstc://6160
-HBO原創,vstc://6161
-HBO強檔,vstc://6162
-HBO家庭,vstc://6163
-CINEMAX,vstc://6164
-CCTV-6 HD,vstc://6242
-澳門蓮花HD,vstc://6530
-第一劇場HD,vstc://6298
-懷舊劇場HD,vstc://6299
-風雲劇場HD,vstc://6303
-都市劇場HD,vstc://6305
-湖南經視HD,vstc://6651
-Now 爆谷台(多音轨),vstc://6015
-Now 星影台(多音轨),vstc://6016
-CHC影迷電影,vstc://6312
-CHC家庭影院,vstc://6313
-CHC動作電影,vstc://6314
-湖南電影台,vstc://6642
-數位電影台,vstc://6165
-靖天電影台,vstc://6166
-靖天映畫台,vstc://6167
-天映頻道(SG),vstc://6410
-天映頻道(ID),vstc://6692
-天映頻道HD(MYS多音轨),vstc://6168
-緯來電影台,vstc://6169
-東森洋片台,vstc://6170
-東森電影台,vstc://6171
-龍華洋片台,vstc://6172
-龍華電影台,vstc://6173
-龍祥電影台,vstc://6174
-美亞電影台,vstc://6175
-HITS now,vstc://6648
-HitsMovies,vstc://6429
-amc最愛電影,vstc://6176
-KIX動作電影,vstc://6177
-好萊塢電影台,vstc://6178
-中國電影頻道,vstc://6633
-華納電視頻道,vstc://6179
-美亞電影台(多音轨),vstc://6031
-天映經典頻道(多音轨),vstc://6032
-MOVIE MOVIE(多音轨),vstc://6713
-CinemaWorld,vstc://6496
-CATCHPLAY電影台,vstc://6180
-Thrill驚慄電影台,vstc://6181
-ROCK Action,vstc://6200
-ROCK X Stream,vstc://6203
-ROCK Entertainment,vstc://6207
-🏵️紀實頻道🏵️,#genre#
-Tvn,vstc://6182
-TLC,vstc://6183
-HGTV,vstc://6184
-CCTV-9 HD,vstc://6245
-INULTRA,vstc://6185
-世界地理,vstc://6302
-探索頻道,vstc://6186
-動物星球,vstc://6187
-歷史頻道,vstc://6188
-幸福空間,vstc://6189
-求索紀錄HD,vstc://6205
-亞洲旅遊台,vstc://6095
-美食星球台,vstc://6094
-亞洲美食台,vstc://6096
-CCTV記錄台,vstc://6258
-Ci罪案偵緝,vstc://6190
-達文西頻道,vstc://6191
-麥哲倫頻道,vstc://6491
-數位紀實台,vstc://6597
-Smart知識台,vstc://6192
-金鷹紀實頻道,vstc://6645
-探索頻道ASIA,vstc://6193
-探索科學頻道,vstc://6194
-探索家庭健康,vstc://6195
-探索動力頻道,vstc://6196
-CNEX紀實頻道,vstc://6197
-Lifetime,vstc://6198
-BBC Earth,vstc://6199
-LOVE NATURE,vstc://6201
-PET CLUB TV,vstc://6202
-Travel Channel,vstc://6204
-Global Trekker,vstc://6593
-BBC Lifestyle HD,vstc://6206
-🏵️少兒頻道🏵️,#genre#
-CN卡通,vstc://6116
-Animax,vstc://6117
-CCTV-14 HD,vstc://6250
-Nicke Jr(多音轨),vstc://6118
-BBCcbeebies(多音轨),vstc://6120
-Nickelodeon(多音轨),vstc://6119
-CARTOONITO(多音轨),vstc://6121
-Dreamworks(多音轨),vstc://6122
-優漫卡通HD,vstc://6588
-哈哈炫動HD,vstc://6589
-嘉佳卡通HD,vstc://6309
-金鷹卡通HD,vstc://6310
-卡酷少兒HD,vstc://6311
-TVB 兒童台(多音轨),vstc://6020
-龍華卡通台,vstc://6049
-東森幼幼台,vstc://6093
-曼迪日本台,vstc://6586
-MOMO親子台,vstc://6050
-MOMO綜合台,vstc://6051
-空中英語教室,vstc://6112
-ELTV生活英語台,vstc://6113
-LiveABC互動英語頻道,vstc://6115
-🏵️新聞頻道🏵️,#genre#
-DW,vstc://6321
-CNN,vstc://6208
-BBC,vstc://6209
-CNBC,vstc://6517
-TVBS,vstc://6210
-FOX news,vstc://6137
-ABC News,vstc://6320
-SKY NEWS,vstc://6211
-TV5Monde,vstc://6330
-Euronews,vstc://6318
-FRANCE 24,vstc://6212
-TVBS-N HD,vstc://6213
-CCTV-13 HD,vstc://6249
-연합뉴스TV,vstc://6322
-Australia ABC News,vstc://6319
-Россия-24,vstc://6329
-CCTV英語台,vstc://6255
-CCTV法語台,vstc://6256
-CCTV俄語台,vstc://6257
-CCTV阿拉伯,vstc://6259
-無線新聞台(多音轨),vstc://6011
-NOW 新聞台(多音轨),vstc://6012
-NOW 直播台(多音轨),vstc://6013
-NOW 財經台(多音轨),vstc://6014
-鳳凰中文台,vstc://6027
-鳳凰香港台,vstc://6028
-鳳凰資訊台,vstc://6029
-鏡新聞频道,vstc://6331
-公視新聞台,vstc://6327
-中天新聞台,vstc://6214
-中天新聞二,vstc://6317
-非凡新聞台,vstc://6215
-東森新聞台,vstc://6216
-民視新聞台,vstc://6217
-年代新聞台,vstc://6218
-三立新聞台,vstc://6219
-三立 iNEWS,vstc://6220
-壹電視新聞,vstc://6221
-台視新聞台,vstc://6222
-台視財經台,vstc://6223
-華視新聞台,vstc://6224
-中視新聞台,vstc://6225
-中天亞洲台,vstc://6226
-東森財經台,vstc://6227
-寰宇財經台,vstc://6228
-寰宇新聞台,vstc://6229
-第一頻道台,vstc://6114
-彭博財經台,vstc://6230
-亞洲新聞台,vstc://6453
-今日俄羅斯,vstc://6231
-半島新聞台,vstc://6232
-第一財經HD,vstc://6643
-阿裏郎電視台,vstc://6234
-NHK新聞資訊台,vstc://6235
-寰宇新聞台灣台,vstc://6236
-🏵️音樂佛教🏵️,#genre#
-1_HD,vstc://6583
-MTV,vstc://6653
-MTV(IN),vstc://6632
-NOW 70s,vstc://6725
-NOW 80s,vstc://6726
-NOW ROCK,vstc://6652
-Makkah,vstc://6324
-Madinah,vstc://6323
-CCTV-15 HD,vstc://6251
-人間衛視,vstc://6123
-法國時裝,vstc://6584
-大愛一台,vstc://6124
-大愛二台,vstc://6125
-華藏衛視,vstc://6126
-好消息1台,vstc://6127
-好消息2台,vstc://6128
-無上師電視,vstc://6425
-生命電視台,vstc://6129
-佛衛慈悲台,vstc://6130
-古典音樂台,vstc://6131
-風雲音樂HD,vstc://6300
-電影原聲台CMusic,vstc://6132
-THTmusic,vstc://6443
-Mezzo Live HD,vstc://6134
-FashionBox,vstc://6135
-World Fashion,vstc://6582
-🏵️韩国頻道🏵️,#genre#
-KBS 1,vstc://6458
-KBS 2,vstc://6459
+TVBS-N,vstc://6213
+镜电视新闻频道,vstc://6331
+公视新闻台,vstc://6327
+中天新闻台,vstc://6214
+中天新闻二,vstc://6317
+非凡新闻台,vstc://6215
+东森新闻台,vstc://6216
+民视新闻台,vstc://6217
+年代新闻台,vstc://6218
+三立新闻台,vstc://6219
+三立iNEWS,vstc://6220
+壹电视新闻,vstc://6221
+台视新闻台,vstc://6222
+台视財经台,vstc://6223
+华视新闻台,vstc://6224
+中视新闻台,vstc://6225
+中天亚洲台,vstc://6226
+东森財经台,vstc://6227
+寰宇财经台,vstc://6228
+寰宇新闻台,vstc://6229
+彭博财经台,vstc://6230
+今日俄罗斯,vstc://6231
+半岛新闻台,vstc://6232
+阿里郎电视台,vstc://6234
+NHK新闻资讯台,vstc://6235
+寰宇新闻台湾台,vstc://6236
+
+
+🏵️韩国频道🏵️,#genre#
+KBS1,vstc://6458
+KBS2,vstc://6459
 MBC,vstc://6460
 SBS,vstc://6461
 YTN,vstc://6463
@@ -755,17 +419,17 @@ KBS스포츠,vstc://6682
 SBS스포츠,vstc://6683
 MBC스포츠+,vstc://6685
 KBS드라마,vstc://6471
-KBS JOY,vstc://6469
-KBS Life,vstc://6468
-KBS KIDS,vstc://6466
-KBS Story,vstc://6470
-KBS WORLD,vstc://6467
-KBS NEWSD,vstc://6465
-🏵️日本頻道🏵️,#genre#
-時代劇専門チャンネル,vstc://6392
+KBSJOY,vstc://6469
+KBSLife,vstc://6468
+KBSKIDS,vstc://6466
+KBSStory,vstc://6470
+KBSWORLD,vstc://6467
+KBSNEWSD,vstc://6465
+🏵️日本频道🏵️,#genre#
+时代剧専门チャンネル,vstc://6392
 日本テレビ,vstc://6382
 フジテレビ,vstc://6386
-テレビ東京,vstc://6385
+テレビ东京,vstc://6385
 テレビ朝日,vstc://6383
 ゴルフネットワーク,vstc://6393
 WOWOWライブ,vstc://6389
@@ -773,11 +437,11 @@ WOWOWプラス,vstc://6388
 WOWOWシネマ,vstc://6390
 TBSテレビ,vstc://6384
 NHK総合,vstc://6380
-NHK Eテレ,vstc://6381
+NHKEテレ,vstc://6381
 BSプレミアム,vstc://6387
 ＢＳアニマックス,vstc://6391
 チャンネル銀河,vstc://6691
-🏵️马来頻道🏵️,#genre#
+🏵️马来频道🏵️,#genre#
 TV1,vstc://6472
 TV2,vstc://6473
 TV3,vstc://6474
@@ -792,7 +456,7 @@ GOLF,vstc://6518
 HGTV,vstc://6499
 CNBC,vstc://6517
 Suntv,vstc://6502
-愛奇藝,vstc://6495
+爱奇艺,vstc://6495
 翡翠台,vstc://6503
 欢喜台,vstc://6505
 TVokey,vstc://6479
@@ -820,127 +484,34 @@ Astro_Arenbola,vstc://6520
 Astro_Arenbola2,vstc://6521
 Astro_Football,vstc://6513
 Astro_Badminton,vstc://6512
-Astro_Sports puls,vstc://6516
-Astro_Premier league1,vstc://6510
-Astro_Premier league2,vstc://6511
-🏵️印度頻道🏵️,#genre#
-ZEETV,vstc://6709
-STAR MAA,vstc://6704
-MTV India,vstc://6632
-STAR Puls,vstc://6693
-STAR GOLD,vstc://6700
-STAR GOLD2,vstc://6701
-STAR MOVIE,vstc://6698
-STAR VIJAY,vstc://6707
-STAR BHARAT,vstc://6705
-STAR SPORTS1,vstc://6696
-STAR SPORTS2,vstc://6697
-STAR MOVIES SLT,vstc://6699
-STAR MAA MOVIES,vstc://6703
-STAR GOLD SELECT,vstc://6702
-STAR VIJAY Super,vstc://6708
-STAR SPORT SELECT1,vstc://6694
-STAR SPORT SELECT2,vstc://6695
-🏵️英國頻道🏵️,#genre#
-TNTSports 1,vstc://6446
-TNTSports 2,vstc://6447
-TNTSports 3,vstc://6448
-TNTSports 4,vstc://6449
-Skysports F1,vstc://6440
-Skysports Mix,vstc://6444
-Skysports Golf,vstc://6439
-Skysports News,vstc://6435
-Skysports Plus,vstc://6741
-Skysports Action,vstc://6442
-Skysports Racing,vstc://6445
-Skysports Tennis,vstc://6684
-Skysports Cricket,vstc://6438
-Skysports Football,vstc://6437
-Skysports Mainevent,vstc://6436
-Skysports Premierleague,vstc://6434
-🏵️泰國頻道🏵️,#genre#
-3 เอชดี,vstc://6607
-5 เอชดี,vstc://6594
-7 เอชดี,vstc://6609
-เจเคเอ็น 18,vstc://6597
-เนชั่น ชาแนล,vstc://6598
-เวิร์คพอยท์,vstc://6599
-เอ็นบีที 2 เอชดี,vstc://6591
-เอ็มคอท เอชดี 30,vstc://6604
-ไทไชโย,vstc://6615
-โมโน 29,vstc://6603
-ไทยพีบีเอส เอชดี,vstc://6592
-ไทยรัฐทีวี เอชดี,vstc://6606
-ทรู ปลูกปัญญา,vstc://6628
-ยาตีมทีวี,vstc://6623
-จีเอ็มเอ็ม 25,vstc://6601
-ช่อง 8,vstc://6602
-ซีเอ็นเอ็น,vstc://6624
-ทรูโฟร์ยู,vstc://6600
-ทีพีทีวี,vstc://6619
-ท็อปนิวส์,vstc://6625
-ทีเอ็นเอ็น,vstc://6596
-ไวท์แชนแนล,vstc://6630
-การ์ตูนคลับแชนเนล,vstc://6627
-บูมเมอแรง,vstc://6622
-พีพีทีวี เอชดี,vstc://6610
-ราม่า แชลเนล,vstc://6617
-วัน เอชดี 31,vstc://6605
-ธรรมะทีวี,vstc://6611
-อมรินทร์ ทีวี เอชดี,vstc://6608
-🏵️加拿大頻道🏵️,#genre#
-CBC,vstc://6621
-CTV,vstc://6616
-GLB,vstc://6618
-SN1,vstc://6629
-SNE,vstc://6724
-MLB,vstc://6612
-TSN1,vstc://6719
-TSN2,vstc://6720
-TSN3,vstc://6721
-TSN4,vstc://6722
-TSN5,vstc://6723
-SN360,vstc://6620
-🏵️俄羅斯頻道🏵️,#genre#
-НТВ,vstc://6728
-1_HD,vstc://6583
-везда,vstc://6729
-Футбол,vstc://6730
-ULTRA HD,vstc://6731
-Hollywood,vstc://6733
-Star Cinema,vstc://6732
-Матч ТВ,vstc://6307
-МАТЧ! БОЕЦ,vstc://6734
-МАТЧ! ИГРА,vstc://6735
-МАТЧ! АРЕНА,vstc://6736
-МАТЧ! СТРАНА,vstc://6737
-МАТЧ! ФУТБОЛ 1,vstc://6738
-МАТЧ! ФУТБОЛ 2,vstc://6739
-МАТЧ! ФУТБОЛ 3,vstc://6740
-🏵️新加坡頻道🏵️,#genre#
-CM+(多音轨),vstc://6431
-E樂(多音轨),vstc://6432
-佳樂(多音轨),vstc://6646
+Astro_Sportspuls,vstc://6516
+Astro_Premierleague1,vstc://6510
+Astro_Premierleague2,vstc://6511
+
+🏵️新加坡频道🏵️,#genre#
+CM+,vstc://6431
+E乐,vstc://6432
+佳乐,vstc://6646
 CNA,vstc://6453
 Suria,vstc://6454
 SPOTV,vstc://6419
 SPOTV2,vstc://6420
-Now Jelli,vstc://6647
+NowJelli,vstc://6647
 HITS,vstc://6430
-NOW 70s,vstc://6725
-NOW 80s,vstc://6726
+NOW70s,vstc://6725
+NOW80s,vstc://6726
 W-Sport,vstc://6727
-NOW ROCK,vstc://6652
-HITS now,vstc://6648
+NOWROCK,vstc://6652
+HITSnow,vstc://6648
 HitsMovies,vstc://6429
 Vasantham,vstc://6455
 Channel5,vstc://6450
 Channel8,vstc://6451
 ChannelU,vstc://6452
-天映頻道(SG),vstc://6410
-HUB 都會台,vstc://6403
-HUB 娛家台,vstc://6409
-HUB 如意台,vstc://6677
+天映频道(SG),vstc://6410
+HUB都會台,vstc://6403
+HUB娛家台,vstc://6409
+HUB如意台,vstc://6677
 HubPremier1,vstc://6411
 HubPremier2,vstc://6412
 HubSports_1,vstc://6404
@@ -951,55 +522,55 @@ HubSports_5,vstc://6408
 HubSports_6,vstc://6426
 HubSports_7,vstc://6427
 HubSports_8,vstc://6428
-Fight Sports,vstc://6688
-Beinsports 1,vstc://6421
-Beinsports 2,vstc://6422
-Beinsports 3,vstc://6423
-🏵️測試頻道🏵️,#genre#
+FightSports,vstc://6688
+Beinsports1,vstc://6421
+Beinsports2,vstc://6422
+Beinsports3,vstc://6423
+🏵️测试频道🏵️,#genre#
+松视1台,vstc://6566
+松视2台,vstc://6567
+松视3台,vstc://6568
+松视4台,vstc://6441
+香蕉台,vstc://6571
+HOT频道,vstc://6580
+玩家频道,vstc://6581
+彩虹,vstc://6575
+彩虹K,vstc://6579
+彩虹电影,vstc://6573
+潘朵啦粉红,vstc://6569
+潘朵啦完美,vstc://6576
+惊艳台,vstc://6570
+乐活频道,vstc://6574
+HAPPY,vstc://6578
+极限电影台,vstc://6577
 XXL,vstc://6531
 OX-AX,vstc://6533
-XY Mix,vstc://6534
+XYMix,vstc://6534
 Shalun,vstc://6535
-XY Plus,vstc://6536
-Erox HD,vstc://6537
+XYPlus,vstc://6536
+Erox,vstc://6537
 KinoXXX,vstc://6538
 O-la-la,vstc://6539
-Babes TV,vstc://6540
-FAP TV 2,vstc://6541
-FAP TV 3,vstc://6542
-FAP TV 4,vstc://6543
-Red Lips,vstc://6544
+BabesTV,vstc://6540
+FAPTV2,vstc://6541
+FAPTV3,vstc://6542
+FAPTV4,vstc://6543
+RedLips,vstc://6544
 Gay-porno,vstc://6572
-Dorcel TV,vstc://6548
-Playboy TV,vstc://6549
-Private TV,vstc://6550
-Hustler HD,vstc://6551
-FAP TV BBW,vstc://6552
-FAP TV Anal,vstc://6553
-Blue Hustler,vstc://6555
-FAP TV Teens,vstc://6556
-Russkaia Noch,vstc://6557
-FAP TV Parody,vstc://6558
-FAP TV Lesbian,vstc://6559
-Penthouse Gold,vstc://6560
-Barely Legal TV,vstc://6561
-French Lover TV,vstc://6562
-FAP TV Compilation,vstc://6563
-Brazzers TV Europe,vstc://6564
-Penthouse Quickies,vstc://6565
-HOT,vstc://6580
-HAPPY,vstc://6578
-Hiplay,vstc://6581
-松視1台,vstc://6566
-松視2台,vstc://6567
-松視3台,vstc://6568
-松視4台,vstc://6441
-彩虹E台,vstc://6575
-彩虹電影,vstc://6573
-樂活頻道,vstc://6574
-香蕉台HD,vstc://6571
-驚豔台HD,vstc://6570
-彩虹K頻道,vstc://6579
-潘朵啦玩美台,vstc://6569
-潘朵啦粉紅台,vstc://6576
-極限电影台,vstc://6577
+DorcelTV,vstc://6548
+PlayboyTV,vstc://6549
+PrivateTV,vstc://6550
+HustlerHD,vstc://6551
+FAPTVBBW,vstc://6552
+FAPTVAnal,vstc://6553
+BlueHustler,vstc://6555
+FAPTVTeens,vstc://6556
+RusskaiaNoch,vstc://6557
+FAPTVParody,vstc://6558
+FAPTVLesbian,vstc://6559
+PenthouseGold,vstc://6560
+BarelyLegalTV,vstc://6561
+FrenchLoverTV,vstc://6562
+FAPTVCompilation,vstc://6563
+BrazzersTVEurope,vstc://6564
+PenthouseQuickies,vstc://6565
