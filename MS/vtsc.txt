@@ -14,34 +14,20 @@ HOY77,vstc://6008
 HOY78,vstc://6009
 翡翠台(澳洲时区),vstc://6399
 翡翠台(英国时区),vstc://6400
-TVB生活台,vstc://6397
+无线新闻台,vstc://6011
+娱乐新闻,vstc://6030
 TVB功夫,vstc://6394
 TVB星河,vstc://6379
 TVB18台,vstc://6378
 有线18台,vstc://6396
 TVB88台,vstc://6398
-Popc,vstc://6010
-无线新闻台,vstc://6011
+TVB生活台,vstc://6397
 NOW新闻台,vstc://6012
 NOW直播台,vstc://6013
 NOW財经台,vstc://6014
 Now爆谷台,vstc://6015
 Now星影台,vstc://6016
 Now华剧台,vstc://6293
-MOVIE MOVIE,vstc://6713
-Now Golf2,vstc://6742
-Now Golf3,vstc://6595
-NOW Prime,vstc://6017
-NOW 英超 621,vstc://6018
-NOW NBA 641(test),vstc://6529
-NOW sports 1,vstc://6522
-NOW sports 2,vstc://6523
-NOW sports 3,vstc://6524
-NOW sports 4,vstc://6525
-NOW sports 5,vstc://6526
-NOW sports 6,vstc://6527
-NOW sports 7,vstc://6528
-Now Sports Plus,vstc://6418
 千禧经典台,vstc://6019
 TVB儿童台,vstc://6020
 黄金华语剧,vstc://6021
@@ -60,9 +46,10 @@ TVB剧场台,vstc://6662
 TVB话当年,vstc://6663
 TVB体育台,vstc://6664
 黄金翡翠台,vstc://6026
-娛乐新闻,vstc://6030
 美亚电影台,vstc://6031
 天映经典,vstc://6032
+Popc,vstc://6010
+MOVIE MOVIE,vstc://6713
 澳门莲花,vstc://6530
 澳视澳门,vstc://6743
 澳视葡文,vstc://6744
@@ -76,157 +63,133 @@ TVB体育台,vstc://6664
 民视,vstc://6035
 华视,vstc://6036
 公视,vstc://6037
-公视2,vstc://6038
-公视戏剧台,vstc://6039
+台视新闻台,vstc://6222
+台视財经台,vstc://6223
+台视综合台,vstc://6098
+中视新闻台,vstc://6225
+中视菁采台,vstc://6085
+中视经典台,vstc://6086
+民视新闻台,vstc://6217
 民视第一台,vstc://6040
 民视台湾台,vstc://6041
 民视影剧台,vstc://6042
 民视综艺台,vstc://6043
-龙华戏剧台,vstc://6044
-龙华影剧台,vstc://6045
-龙华偶像台,vstc://6046
-龙华日韓台,vstc://6047
-龙华经典台,vstc://6048
-龙华卡通台,vstc://6049
-MOMO亲子台,vstc://6050
-MOMO综合台,vstc://6051
-纬來综合台,vstc://6052
-纬來戏剧台,vstc://6053
-纬來育乐台,vstc://6054
-纬來日本台,vstc://6055
-纬來体育台,vstc://6056
-纬來精采台,vstc://6711
-三立台湾台,vstc://6057
-三立戏剧台,vstc://6058
-三立综合台,vstc://6059
-三立都會台,vstc://6060
+猪哥亮歌厅秀,vstc://6111
+华视新闻台,vstc://6224
+公视台语台,vstc://6038
+公视戏剧台,vstc://6039
+小公视,vstc://6327
+中天新闻台,vstc://6214#vstc://6317
+中天综合台,vstc://6088
+中天娛乐台,vstc://6089
+中天亚洲台,vstc://6226
 TVBS,vstc://6210
-TVBS-N,vstc://6213
-TVBSasia,vstc://6395
+TVBS新闻,vstc://6213
+TVBS欢乐,vstc://6062
 TVBS精采台,vstc://6061
-TVBS-G,vstc://6062
-ELTA影居台,vstc://6063
-ELTA综合台,vstc://6064
-ELTA日韓台,vstc://6066
-EYE旅遊台,vstc://6065
-EYE戏剧台,vstc://6233
-八大第壹台,vstc://6067
+TVBS亚洲,vstc://6395
+八大第一台,vstc://6067
 八大综合台,vstc://6068
 八大戏剧台,vstc://6069
 八大娛乐台,vstc://6070
 八大精彩台,vstc://6071
 八大综艺台,vstc://6072
-采昌影剧台,vstc://6073
-华艺综合台,vstc://6074
-靖天日本,vstc://6075
-靖天戏剧,vstc://6076
-靖天国际,vstc://6077
-靖天歡乐,vstc://6078
-靖天综合,vstc://6079
-靖天資訊台vstc://6080
-靖天育乐,vstc://6081
-靖天卡通,vstc://6082
-靖洋戏剧,vstc://6083
-靖洋卡通,vstc://6084
-中视菁采台,vstc://6085
-中视经典台,vstc://6086
-台湾戏剧台,vstc://6087
-中天综合台,vstc://6088
-中天娛乐台,vstc://6089
+东森新闻台,vstc://6216
+东森財经台,vstc://6227
+东森洋片台,vstc://6170
+东森电影台,vstc://6171
 东森戏剧台,vstc://6090
 东森综合台,vstc://6091
 东森超视台,vstc://6092
 东森幼幼台,vstc://6093
-美食星球台,vstc://6094
+三立新闻台,vstc://6219
+三立iNEWS,vstc://6220
+三立台湾台,vstc://6057
+三立戏剧台,vstc://6058
+三立综合台,vstc://6059
+三立都会台,vstc://6060
+壹电视新闻,vstc://6221
+壹电影,vstc://6159
+非凡新闻台,vstc://6215
+非凡商业台,vstc://6101
+年代新闻台,vstc://6218
+年代MUCH,vstc://6103
+镜电视新闻频道,vstc://6331
+新闻台,vstc://6229
+寰宇新闻台湾台,vstc://6236
+寰宇财经台,vstc://6228
+ELTA综合台,vstc://6064
+ELTA影剧台,vstc://6063
+ELTA日韩台,vstc://6066
+EYE戏剧台,vstc://6233
+EYE旅遊台,vstc://6065
+采昌影剧台,vstc://6073
+华艺中文台,vstc://6074
+纬來综合台,vstc://6052
+纬來戏剧台,vstc://6053
+纬來育乐台,vstc://6054
+纬來日本台,vstc://6055
+纬來体育台,vstc://6056
+纬來电影台,vstc://6169
+纬來精采台,vstc://6711
+龙华戏剧台,vstc://6044
+龙华影剧台,vstc://6045
+龙华偶像台,vstc://6046
+龙华日韩台,vstc://6047
+龙华经典台,vstc://6048
+龙华洋片台,vstc://6172
+龙华电影台,vstc://6173
+龙华卡通台,vstc://6049
+MOMO综合台,vstc://6051
+MOMO亲子台,vstc://6050
+靖天综合,vstc://6079
+靖天日本,vstc://6075
+靖天戏剧,vstc://6076
+靖天欢乐,vstc://6078
+靖天资讯vstc://6080
+靖天育乐,vstc://6081
+靖天卡通,vstc://6082
+靖天电影,vstc://6166
+靖天映画,vstc://6167
+靖天国际,vstc://6077
+靖洋戏剧,vstc://6083
+靖洋卡通,vstc://6084
+台湾戏剧台,vstc://6087
+JET综合台,vstc://6099
+国兴卫视,vstc://6100
+美食星球,vstc://6094
 亚洲旅遊台,vstc://6095
 亚洲美食台,vstc://6096
 高点综合台,vstc://6097
-台视综合台,vstc://6098
-韓国娛乐台,vstc://6706
-JET综合台,vstc://6099
-国兴卫视,vstc://6100
-非凡商业台,vstc://6101
-第一商业台,vstc://6102
-年代MUCH,vstc://6103
 东风37,vstc://6104
 霹雳台湾台,vstc://6105
 客家电视台,vstc://6106
-金光布袋戏,vstc://6107
-国会频道1台,vstc://6108
-国会频道2台,vstc://6109
+韩国娛乐台,vstc://6706
+国会频道1,vstc://6108
+国会频道2,vstc://6109
 原住民电视台,vstc://6110
-猪哥亮歌厅秀,vstc://6111
-空中英语教室,vstc://6112
-麥卡貝综艺台,vstc://6614
-ETtoday综合台,vstc://6433
-ELTV生活英语台,vstc://6113
-LiveABC互动英语频道,vstc://6115
-CN卡通,vstc://6116
-Animax,vstc://6117
-NickeJr,vstc://6118
-曼迪日本台,vstc://6586
-Nickelodeon,vstc://6119
-BBC cbeebies,vstc://6120
-CARTOONITO,vstc://6121
-Dreamworks,vstc://6122
-人間卫视,vstc://6123
+人间卫视,vstc://6123
 大爱一台,vstc://6124
 大爱二台,vstc://6125
-华藏卫视,vstc://6126
 好消息1台,vstc://6127
 好消息2台,vstc://6128
 唯心电视台,vstc://6424
 古典音乐台,vstc://6131
 电影原声台CMusic,vstc://6132
+曼迪日本台,vstc://6586
+CN卡通,vstc://6116
+Animax,vstc://6117
 Mezzo Live,vstc://6134
 Fashion Box,vstc://6135
-Z频道,vstc://6136
 时尚運动X,vstc://6138
-智林体育台,vstc://6139
-博斯魅力台,vstc://6140
-博斯网球台,vstc://6141
-EURO SPORTS,vstc://6144
-TRACE Urban,vstc://6145
-Hami体育1台,vstc://6325
-ELTA宠物运动,vstc://6650
-ELTA体育MAX1台,vstc://6634
-ELTA体育MAX2台,vstc://6635
-ELTA体育MAX3台,vstc://6636
-ELTA体育MAX4台,vstc://6638
-ELTA体育MAX5台,vstc://6639
-ELTA体育MAX6台,vstc://6640
-ELTA体育MAX7台,vstc://6641
-ELTA体育MAX8台,vstc://6649
-ELTA体育台1,vstc://6146
-ELTA体育台2,vstc://6147
-ELTA体育台3,vstc://6148
-ELTA体育台4,vstc://6149
-博斯高尔夫1,vstc://6142
-博斯高尔夫2,vstc://6143
-博斯无限1,vstc://6150
-博斯无限2台,vstc://6151
-博斯运动1,vstc://6152
-博斯运动2,vstc://6153
-DAZN1,vstc://6154
-DAZN2,vstc://6155
-DAZN3,vstc://6710
-TRACE Sport Stars,vstc://6157
 AXN,vstc://6158
-壹电影,vstc://6159
 HBO,vstc://6160
 HBO原创,vstc://6161
 HBO强档,vstc://6162
 HBO家庭,vstc://6163
 CINEMAX,vstc://6164
 数位电影台,vstc://6165
-靖天电影台,vstc://6166
-靖天映画台,vstc://6167
-纬來电影台,vstc://6169
-东森洋片台,vstc://6170
-东森电影台,vstc://6171
-龙华洋片台,vstc://6172
-龙华电影台,vstc://6173
-龙祥电影台,vstc://6174
+龙祥时代vstc://6174
 美亚电影台,vstc://6175
 amc最爱电影,vstc://6176
 KixTV,vstc://6177
@@ -235,70 +198,24 @@ KixTV,vstc://6177
 Cinema World,vstc://6496
 CATCHPLAY电影台,vstc://6180
 Thrill惊悚电影台,vstc://6181
+Z频道,vstc://6136
 TVN,vstc://6182
-TLC,vstc://6183
-HGTV,vstc://6184
-INULTRA,vstc://6185
-探索频道,vstc://6186
-动物星球,vstc://6187
-历史频道,vstc://6188
-幸福空间,vstc://6189
-Ci罪案偵緝,vstc://6190
-达文西频道,vstc://6191
-麥哲倫频道,vstc://6491
-数位纪实台,vstc://6597
-Smart 知识台,vstc://6192
-探索频道ASIA,vstc://6193
-探索科學频道,vstc://6194
-探索家庭健康,vstc://6195
-探索动力频道,vstc://6196
-CNEX纪实频道,vstc://6197
-Lifetime,vstc://6198
-BBC Earth,vstc://6199
 ROCK Action,vstc://6200
-LOVE NATURE,vstc://6201
-PET CLUB TV,vstc://6202
 ROCK X Stream,vstc://6203
-Travel Channel,vstc://6204
-Global Trekker,vstc://6593
-BBC Lifestyle,vstc://6206
 ROCK Entertainment,vstc://6207
 DW,vstc://6321
 CNN,vstc://6208
 BBC,vstc://6209
-TVBS,vstc://6210
 FOX news,vstc://6137
 ABC News,vstc://6320
 SKY NEWS,vstc://6211
 TV5 Monde,vstc://6330
 Euronews,vstc://6318
 FRANCE 24,vstc://6212
-TVBS-N,vstc://6213
-镜电视新闻频道,vstc://6331
-公视新闻台,vstc://6327
-中天新闻台,vstc://6214
-中天新闻二,vstc://6317
-非凡新闻台,vstc://6215
-东森新闻台,vstc://6216
-民视新闻台,vstc://6217
-年代新闻台,vstc://6218
-三立新闻台,vstc://6219
-三立iNEWS,vstc://6220
-壹电视新闻,vstc://6221
-台视新闻台,vstc://6222
-台视財经台,vstc://6223
-华视新闻台,vstc://6224
-中视新闻台,vstc://6225
-中天亚洲台,vstc://6226
-东森財经台,vstc://6227
-寰宇财经台,vstc://6228
-寰宇新闻台,vstc://6229
-彭博财经台,vstc://6230
 今日俄罗斯,vstc://6231
 半岛新闻台,vstc://6232
 阿里郎电视台,vstc://6234
 NHK新闻资讯台,vstc://6235
-寰宇新闻台湾台,vstc://6236
 🏵️测试频道🏵️,#genre#
 松视1台,vstc://6566
 松视2台,vstc://6567
@@ -316,34 +233,3 @@ HOT频道,vstc://6580
 乐活频道,vstc://6574
 HAPPY,vstc://6578
 极限电影台,vstc://6577
-XXL,vstc://6531
-OX-AX,vstc://6533
-XYMix,vstc://6534
-Shalun,vstc://6535
-XYPlus,vstc://6536
-Erox,vstc://6537
-KinoXXX,vstc://6538
-O-la-la,vstc://6539
-BabesTV,vstc://6540
-FAPTV2,vstc://6541
-FAPTV3,vstc://6542
-FAPTV4,vstc://6543
-RedLips,vstc://6544
-Gay-porno,vstc://6572
-DorcelTV,vstc://6548
-PlayboyTV,vstc://6549
-PrivateTV,vstc://6550
-HustlerHD,vstc://6551
-FAPTVBBW,vstc://6552
-FAPTVAnal,vstc://6553
-BlueHustler,vstc://6555
-FAPTVTeens,vstc://6556
-RusskaiaNoch,vstc://6557
-FAPTVParody,vstc://6558
-FAPTVLesbian,vstc://6559
-PenthouseGold,vstc://6560
-BarelyLegalTV,vstc://6561
-FrenchLoverTV,vstc://6562
-FAPTVCompilation,vstc://6563
-BrazzersTVEurope,vstc://6564
-PenthouseQuickies,vstc://6565
